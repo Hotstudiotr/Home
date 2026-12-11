@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090b10">
   <link rel="icon" type="image/svg+xml" href="assets/hot-games-logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitcount+Grid+Double:wght@100..900&display=swap" rel="stylesheet">
 
   <title>Hot Games — Oyun Portalı</title>
   <meta
@@ -1139,7 +1142,7 @@
       html[data-season="new-year"] body::after { animation: none; }
     }
 
-    .brand-logo { display: block; width: 177px; height: 42px; }
+    .brand-name { font-family: "Bitcount Grid Double", monospace; font-size: clamp(24px, 3vw, 34px); font-weight: 700; letter-spacing: .025em; line-height: 1; color: #fff; text-shadow: 0 0 24px rgba(255,110,48,.35); }
 
   </style>
 </head>
@@ -1148,7 +1151,7 @@
   <header class="topbar">
     <nav class="nav wrap" aria-label="Ana menü">
       <a class="brand" href="#top" aria-label="Hot Games ana sayfa">
-        <img class="brand-logo" src="assets/hot-games-logo.svg" alt="Hot Games">
+        <span class="brand-name">HOT GAMES</span>
       </a>
       <a class="nav-link" href="#oyunlar">Oyunlar</a>
     </nav>
