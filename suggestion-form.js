@@ -18,7 +18,8 @@
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          apikey: "sb_publishable_99YRXgfNjGng3UN4fygj9g_bHnq11mO"
+          apikey: "sb_publishable_99YRXgfNjGng3UN4fygj9g_bHnq11mO",
+          Authorization: "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZuc3F3bHJnbnpyeHFrcWl4cWd6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwMDcxOTQsImV4cCI6MjExMjU4MzE5NH0.eFyA3aD_RzM7Cjgb6RN-gJf9fHeWEEIVd-sZr7QFw-0"
         },
         body: JSON.stringify({
           gameName: data.get("gameName"),
