@@ -34,7 +34,7 @@ a { color: inherit; }
   border-bottom: 1px solid var(--line);
 }
 .detail-brand { display: flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 850; letter-spacing: .11em; text-transform: uppercase; }
-.detail-mark { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 12px; background: linear-gradient(145deg, #ff9a52, #ff541b 60%, #c52a24); box-shadow: 0 7px 24px rgba(255,90,31,.24); }
+.detail-logo { display: block; width: 177px; height: 42px; }
 .detail-nav a.back-link { color: var(--muted); font-size: 13px; font-weight: 750; text-decoration: none; }
 .detail-nav a.back-link:hover { color: var(--text); }
 .detail-wrap { width: min(1160px, calc(100% - 40px)); margin: 34px auto 70px; }
