@@ -1,5 +1,5 @@
 name: Oyun önerisi
-description: Hot Studio portalına eklenmesi için oynanabilir bir oyun öner.
+description: Hot Games portalına eklenmesi için oynanabilir bir oyun öner.
 title: "[Oyun Önerisi] "
 body:
   - type: markdown
