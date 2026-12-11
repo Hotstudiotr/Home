@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="tr">
+<html lang="tr" data-season="winter">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -934,6 +934,191 @@
       .updates-heading p { margin-top: 8px; }
     }
 
+
+    /* Seasonal 2027 theme and countdown */
+    html[data-season="winter"] {
+      --bg: #08131f;
+      --surface: #101e2d;
+      --surface-light: #17283a;
+      --text: #f2f8ff;
+      --muted: #a4b5c8;
+      --orange: #7dd3fc;
+      --cyan: #a5f3fc;
+      --border: rgba(186, 230, 253, .16);
+    }
+
+    html[data-season="winter"] body {
+      background:
+        radial-gradient(ellipse at 12% 14%, rgba(56, 189, 248, .15), transparent 34rem),
+        radial-gradient(ellipse at 88% 4%, rgba(129, 140, 248, .13), transparent 35rem),
+        var(--bg);
+    }
+
+    html[data-season="winter"] .hero::before {
+      background:
+        linear-gradient(90deg, rgba(5, 14, 25, .99) 0%, rgba(7, 20, 34, .83) 38%, rgba(5, 14, 25, .28) 82%),
+        linear-gradient(0deg, var(--bg) 0%, transparent 42%),
+        url("hotdrift-hero.jpg") center 43% / cover no-repeat;
+      filter: saturate(.72) hue-rotate(6deg);
+    }
+
+    html[data-season="winter"] .brand-mark,
+    html[data-season="winter"] .button {
+      background: linear-gradient(110deg, #0ea5e9, #38bdf8 54%, #818cf8);
+      box-shadow: 0 12px 34px rgba(56, 189, 248, .22), inset 0 1px 0 rgba(255, 255, 255, .32);
+    }
+
+    html[data-season="winter"] h1 span {
+      background-image: linear-gradient(100deg, #e0f2fe 0%, #7dd3fc 52%, #a5b4fc 100%);
+      filter: drop-shadow(0 10px 32px rgba(56, 189, 248, .2));
+    }
+
+    html[data-season="winter"] .game-tag,
+    html[data-season="winter"] .eyebrow { color: #bcecff; }
+
+    html[data-season="winter"] body::after {
+      position: fixed;
+      z-index: 4;
+      inset: -100vh 0 0;
+      background-image:
+        radial-gradient(2px 2px at 23px 40px, rgba(255,255,255,.9) 98%, transparent),
+        radial-gradient(3px 3px at 110px 125px, rgba(224,242,254,.85) 98%, transparent),
+        radial-gradient(1.5px 1.5px at 72px 180px, rgba(255,255,255,.72) 98%, transparent),
+        radial-gradient(2px 2px at 165px 72px, rgba(186,230,253,.8) 98%, transparent);
+      background-size: 190px 220px;
+      opacity: .32;
+      content: "";
+      pointer-events: none;
+      animation: snow-fall 18s linear infinite;
+    }
+
+    @keyframes snow-fall {
+      to { transform: translateY(100vh); }
+    }
+
+    html[data-season="new-year"] {
+      --bg: #100d20;
+      --surface: #1a1730;
+      --surface-light: #24203d;
+      --text: #fff9ec;
+      --muted: #bdb6d1;
+      --orange: #fbbf24;
+      --cyan: #c4b5fd;
+      --border: rgba(221, 214, 254, .18);
+    }
+
+    html[data-season="new-year"] body {
+      background:
+        radial-gradient(ellipse at 15% 10%, rgba(251, 191, 36, .14), transparent 30rem),
+        radial-gradient(ellipse at 83% 4%, rgba(167, 139, 250, .19), transparent 36rem),
+        var(--bg);
+    }
+
+    html[data-season="new-year"] .hero::before {
+      background:
+        linear-gradient(90deg, rgba(13, 10, 25, .98) 0%, rgba(20, 15, 36, .8) 40%, rgba(13, 10, 25, .25) 82%),
+        linear-gradient(0deg, var(--bg) 0%, transparent 42%),
+        url("hotdrift-hero.jpg") center 43% / cover no-repeat;
+    }
+
+    html[data-season="new-year"] .brand-mark,
+    html[data-season="new-year"] .button {
+      background: linear-gradient(110deg, #f59e0b, #fbbf24 52%, #a78bfa);
+      box-shadow: 0 12px 34px rgba(251, 191, 36, .22), inset 0 1px 0 rgba(255, 255, 255, .34);
+    }
+
+    html[data-season="new-year"] h1 span {
+      background-image: linear-gradient(100deg, #fef3c7, #fbbf24 52%, #c4b5fd);
+      filter: drop-shadow(0 10px 32px rgba(251, 191, 36, .2));
+    }
+
+    html[data-season="new-year"] body::after {
+      position: fixed;
+      z-index: 4;
+      inset: 0;
+      background-image:
+        radial-gradient(3px 3px at 8% 22%, rgba(251,191,36,.8) 98%, transparent),
+        radial-gradient(2px 2px at 77% 18%, rgba(196,181,253,.85) 98%, transparent),
+        radial-gradient(2px 2px at 48% 68%, rgba(255,255,255,.72) 98%, transparent),
+        radial-gradient(3px 3px at 91% 76%, rgba(251,191,36,.7) 98%, transparent);
+      opacity: .25;
+      content: "";
+      pointer-events: none;
+      animation: sparkle 3.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes sparkle {
+      from { opacity: .12; }
+      to { opacity: .32; }
+    }
+
+    .countdown-wrap {
+      position: relative;
+      z-index: 2;
+      margin-top: -34px;
+    }
+
+    .countdown-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 22px clamp(18px, 4vw, 34px);
+      border: 1px solid rgba(186, 230, 253, .24);
+      border-radius: 22px;
+      background: linear-gradient(115deg, rgba(12, 26, 42, .96), rgba(18, 30, 49, .91));
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .06);
+      backdrop-filter: blur(16px);
+    }
+
+    html[data-season="new-year"] .countdown-card {
+      border-color: rgba(251, 191, 36, .26);
+      background: linear-gradient(115deg, rgba(30, 22, 45, .96), rgba(43, 32, 63, .92));
+    }
+
+    .countdown-copy { min-width: 180px; }
+    .countdown-kicker {
+      display: block;
+      margin-bottom: 4px;
+      color: #9bdcf5;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    html[data-season="new-year"] .countdown-kicker { color: #fcd34d; }
+    .countdown-copy h2 { margin: 0; font-size: clamp(20px, 3vw, 28px); letter-spacing: -.04em; }
+    .countdown-copy p { margin: 4px 0 0; color: #aab9cb; font-size: 12px; }
+
+    .countdown-grid { display: flex; align-items: center; gap: clamp(8px, 2vw, 18px); }
+    .countdown-unit { min-width: 62px; text-align: center; }
+    .countdown-unit strong {
+      display: block;
+      color: #f0f9ff;
+      font-size: clamp(24px, 4vw, 36px);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+    .countdown-unit span { color: #8da4bb; font-size: 9px; font-weight: 850; letter-spacing: .13em; text-transform: uppercase; }
+    .countdown-separator { margin-top: -12px; color: rgba(186,230,253,.46); font-size: 24px; }
+    .countdown-done { display: none; color: #fef3c7; font-size: clamp(20px, 3vw, 30px); font-weight: 900; }
+    html[data-season="new-year"] .countdown-grid { display: none; }
+    html[data-season="new-year"] .countdown-done { display: block; }
+
+    @media (max-width: 700px) {
+      .countdown-wrap { margin-top: -22px; }
+      .countdown-card { align-items: flex-start; flex-direction: column; gap: 17px; }
+      .countdown-grid { width: 100%; justify-content: space-between; }
+      .countdown-unit { min-width: 48px; }
+      .countdown-copy p { max-width: 34ch; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html[data-season="winter"] body::after,
+      html[data-season="new-year"] body::after { animation: none; }
+    }
+
   </style>
 </head>
 
@@ -963,6 +1148,26 @@
       <a class="button" href="#oyunlar">
         Oyunları keşfet <span aria-hidden="true">↓</span>
       </a>
+    </div>
+  </section>
+
+  <section class="countdown-wrap wrap" aria-labelledby="countdown-title">
+    <div class="countdown-card">
+      <div class="countdown-copy">
+        <span class="countdown-kicker" id="countdown-kicker">Yeni yıl sayacı · İstanbul</span>
+        <h2 id="countdown-title">2027’ye kalan süre</h2>
+        <p id="countdown-note">Yeni yıl İstanbul saatiyle 1 Ocak 2027’de başlıyor.</p>
+      </div>
+      <div class="countdown-grid" id="countdown-grid" role="timer" aria-label="2027’ye kalan süre">
+        <div class="countdown-unit"><strong id="count-days">--</strong><span>Gün</span></div>
+        <span class="countdown-separator" aria-hidden="true">:</span>
+        <div class="countdown-unit"><strong id="count-hours">--</strong><span>Saat</span></div>
+        <span class="countdown-separator" aria-hidden="true">:</span>
+        <div class="countdown-unit"><strong id="count-minutes">--</strong><span>Dakika</span></div>
+        <span class="countdown-separator" aria-hidden="true">:</span>
+        <div class="countdown-unit"><strong id="count-seconds">--</strong><span>Saniye</span></div>
+      </div>
+      <div class="countdown-done" id="countdown-done" aria-live="polite">🎉 Hoş geldin 2027!</div>
     </div>
   </section>
 
@@ -1233,6 +1438,48 @@
 
       search.addEventListener("input", render);
       render();
+    })();
+  </script>
+  <script>
+    (() => {
+      // 1 Ocak 2027 00.00 Istanbul (UTC+3) = 31 Aralık 2026 21.00 UTC.
+      const target = Date.parse("2026-12-31T21:00:00Z");
+      const root = document.documentElement;
+      const title = document.getElementById("countdown-title");
+      const kicker = document.getElementById("countdown-kicker");
+      const note = document.getElementById("countdown-note");
+      const fields = {
+        days: document.getElementById("count-days"),
+        hours: document.getElementById("count-hours"),
+        minutes: document.getElementById("count-minutes"),
+        seconds: document.getElementById("count-seconds")
+      };
+
+      const pad = value => String(value).padStart(2, "0");
+      function updateCountdown() {
+        const remaining = target - Date.now();
+        if (remaining <= 0) {
+          root.dataset.season = "new-year";
+          kicker.textContent = "2027 özel görünümü";
+          title.textContent = "Mutlu yıllar!";
+          note.textContent = "Hot Studio’dan 2027’ye hoş geldin.";
+          return false;
+        }
+
+        root.dataset.season = "winter";
+        const totalSeconds = Math.floor(remaining / 1000);
+        fields.days.textContent = pad(Math.floor(totalSeconds / 86400));
+        fields.hours.textContent = pad(Math.floor((totalSeconds % 86400) / 3600));
+        fields.minutes.textContent = pad(Math.floor((totalSeconds % 3600) / 60));
+        fields.seconds.textContent = pad(totalSeconds % 60);
+        return true;
+      }
+
+      if (updateCountdown()) {
+        const timer = window.setInterval(() => {
+          if (!updateCountdown()) window.clearInterval(timer);
+        }, 1000);
+      }
     })();
   </script>
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
