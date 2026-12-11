@@ -1,0 +1,71 @@
+name: Oyun önerisi
+description: Hot Studio portalına eklenmesi için oynanabilir bir oyun öner.
+title: "[Oyun Önerisi] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Öneriler otomatik yayınlanmaz; yönetici bağlantıyı ve içeriği kontrol ettikten sonra ekler.
+        Bu form herkese açık bir GitHub Issue oluşturur. Parola, e-posta veya başka özel bilgi yazma.
+
+  - type: input
+    id: game_name
+    attributes:
+      label: Oyun adı
+      description: Portalda görünecek kısa ve anlaşılır ad.
+      placeholder: Örnek: Hızlı Yarış
+    validations:
+      required: true
+
+  - type: input
+    id: game_url
+    attributes:
+      label: Oynanabilir oyun bağlantısı
+      description: HTTPS ile başlayan, doğrudan açılabilen oyun sayfası.
+      placeholder: https://...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Oyun türü
+      options:
+        - Yarış
+        - Aksiyon / FPS
+        - Spor
+        - Strateji
+        - Bulmaca
+        - Diğer
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Kısa açıklama
+      description: Oyuncuya oyunun ne olduğunu ve nasıl oynandığını anlat.
+      placeholder: En fazla birkaç cümle yaz.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: mobile_support
+    attributes:
+      label: Mobil uyumluluk
+      options:
+        - Evet, mobilde çalışıyor
+        - Hayır, bilgisayarda çalışıyor
+        - Emin değilim
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Gönderim onayı
+      options:
+        - label: Bağlantıyı test ettim; oyun sayfası açılıyor ve paylaşım iznim var.
+          required: true
+        - label: Bu önerinin önce inceleneceğini ve otomatik yayınlanmayacağını anladım.
+          required: true

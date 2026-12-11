@@ -565,6 +565,24 @@
 
     .updates-heading p { margin: 0; color: var(--muted); }
 
+    .suggest-game {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-top: 64px;
+      padding: clamp(22px, 4vw, 36px);
+      border: 1px solid rgba(125, 211, 252, .2);
+      border-radius: 24px;
+      background:
+        radial-gradient(80% 140% at 0% 0%, rgba(56, 189, 248, .12), transparent 60%),
+        linear-gradient(145deg, var(--surface), rgba(17, 21, 30, .82));
+    }
+
+    .suggest-game h2 { margin: 0 0 8px; font-size: clamp(24px, 4vw, 34px); letter-spacing: -.04em; }
+    .suggest-game p { max-width: 560px; margin: 0; color: var(--muted); }
+    .suggest-game .button { flex: 0 0 auto; }
+
     .updates-list {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -932,6 +950,7 @@
       .model-viewer { height: 300px; }
       .updates-heading { display: block; }
       .updates-heading p { margin-top: 8px; }
+      .suggest-game { align-items: flex-start; flex-direction: column; margin-top: 48px; }
     }
 
 
@@ -1342,6 +1361,17 @@
           <p>YouTube ve WhatsApp bağlantıları eklendi; sosyal bağlantılar alt bilgiye taşındı.</p>
         </li>
       </ol>
+    </section>
+
+    <section class="suggest-game" id="oyun-oner" aria-labelledby="suggest-title">
+      <div>
+        <span class="game-tag">Topluluk katkısı</span>
+        <h2 id="suggest-title">Oyunu portala öner</h2>
+        <p>Oynanabilir oyunun bağlantısını gönder. Önerileri önce inceliyoruz; uygun olanları onaydan sonra portala ekliyoruz.</p>
+      </div>
+      <a class="button" href="https://github.com/hamudenes9-debug/Home/issues/new?template=game-submission.yml" target="_blank" rel="noopener noreferrer">
+        Oyun öner <span aria-hidden="true">↗</span>
+      </a>
     </section>
   </main>
 
