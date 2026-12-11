@@ -18,7 +18,8 @@
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          apikey: "sb_publishable_99YRXgfNjGng3UN4fygj9g_bHnq11mO"
+          apikey: "sb_publishable_99YRXgfNjGng3UN4fygj9g_bHnq11mO",
+          Authorization: "Bearer sb_publishable_99YRXgfNjGng3UN4fygj9g_bHnq11mO"
         },
         body: JSON.stringify({
           gameName: data.get("gameName"),
@@ -33,7 +34,9 @@
       status.textContent = result.message;
       form.reset();
     } catch (error) {
-      status.textContent = error.message || "Gönderim başarısız oldu. Lütfen tekrar deneyin.";
+      status.textContent = error instanceof TypeError
+        ? "Gönderim sunucusuna ulaşılamadı. Biraz sonra tekrar deneyin."
+        : (error.message || "Gönderim başarısız oldu. Lütfen tekrar deneyin.");
     } finally {
       submit.disabled = false;
     }
