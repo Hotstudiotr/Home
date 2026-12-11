@@ -18,8 +18,7 @@
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          apikey: "sb_publishable_99YRXgfNjGng3UN4fygj9g_bHnq11mO",
-          Authorization: "Bearer sb_publishable_99YRXgfNjGng3UN4fygj9g_bHnq11mO"
+          apikey: "sb_publishable_99YRXgfNjGng3UN4fygj9g_bHnq11mO"
         },
         body: JSON.stringify({
           gameName: data.get("gameName"),
