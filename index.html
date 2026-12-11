@@ -594,7 +594,6 @@
     .suggestion-field textarea { min-height: 105px; resize: vertical; }
     .suggestion-field input:focus-visible, .suggestion-field textarea:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
     .suggestion-wide { grid-column: 1 / -1; }
-    .suggestion-honeypot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     .suggestion-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
     .suggestion-actions .button:disabled { opacity: .55; cursor: wait; }
     .suggestion-status { min-height: 1.5em; color: var(--muted); font-size: 13px; }
@@ -1404,9 +1403,7 @@
         <label class="suggestion-field suggestion-wide">Oyun hakkında
           <textarea name="description" minlength="10" maxlength="2000" required></textarea>
         </label>
-        <label class="suggestion-honeypot" aria-hidden="true">Bu alanı boş bırak
-          <input name="website" type="text" tabindex="-1" autocomplete="off">
-        </label>
+        <input name="website" type="text" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="suggestion-actions suggestion-wide">
           <button class="button" type="submit">Öneriyi gönder</button>
           <p class="suggestion-status" data-form-status role="status" aria-live="polite"></p>
@@ -1552,7 +1549,7 @@
       }
     })();
   </script>
-  <script src="suggestion-form.js" defer></script>
+  <script src="suggestion-form.js?v=20261211-custom-validation" defer></script>
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
 </body>
 </html>
