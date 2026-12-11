@@ -46,6 +46,8 @@
     }
 
     body {
+      position: relative;
+      isolation: isolate;
       min-width: 320px;
       margin: 0;
       color: var(--text);
@@ -311,7 +313,7 @@
       background: rgba(67, 217, 232, .12);
     }
 
-    .game-tile { position: relative; min-width: 0; }
+    .game-tile { position: relative; display: flex; min-width: 0; }
     .game-tile[hidden] { display: none; }
 
     .favorite-button {
@@ -583,6 +585,232 @@
         transition-duration: .01ms !important;
       }
     }
+
+    /* Hot Studio visual refresh */
+    ::selection { color: #fff; background: rgba(255, 90, 31, .72); }
+
+    body {
+      background:
+        radial-gradient(ellipse at 14% 28%, rgba(34, 211, 238, .075), transparent 32rem),
+        radial-gradient(ellipse at 84% 4%, rgba(255, 90, 31, .18), transparent 36rem),
+        var(--bg);
+    }
+
+    body::before {
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, .018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .018) 1px, transparent 1px);
+      background-size: 54px 54px;
+      mask-image: linear-gradient(180deg, #000, transparent 78%);
+      content: "";
+      pointer-events: none;
+    }
+
+    .wrap { width: min(1200px, calc(100% - 48px)); }
+
+    .topbar {
+      border-bottom-color: rgba(255, 255, 255, .09);
+      background: rgba(7, 9, 14, .78);
+      box-shadow: 0 10px 35px rgba(0, 0, 0, .16);
+    }
+
+    .nav { min-height: 78px; }
+
+    .brand-mark {
+      border: 1px solid rgba(255, 255, 255, .24);
+      background: linear-gradient(145deg, #ff9a52 0%, #ff541b 55%, #c52a24 100%);
+      box-shadow: 0 8px 30px rgba(255, 90, 31, .32), inset 0 1px 0 rgba(255, 255, 255, .35);
+    }
+
+    .brand-name { letter-spacing: .12em; }
+
+    .nav-link {
+      display: inline-flex;
+      min-height: 42px;
+      align-items: center;
+      padding: 0 15px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      transition: color .2s ease, border-color .2s ease, background .2s ease;
+    }
+
+    .nav-link:hover, .nav-link:focus-visible {
+      border-color: var(--border);
+      color: var(--text);
+      background: rgba(255, 255, 255, .06);
+    }
+
+    .hero {
+      min-height: min(740px, 88svh);
+      padding-block: 84px;
+    }
+
+    .hero::before {
+      background:
+        linear-gradient(90deg, rgba(7, 9, 14, .99) 0%, rgba(7, 9, 14, .86) 34%, rgba(7, 9, 14, .25) 78%, rgba(7, 9, 14, .18)),
+        linear-gradient(0deg, var(--bg) 0%, transparent 38%),
+        url("hotdrift-hero.jpg") center 43% / cover no-repeat;
+      transform: scale(1.015);
+    }
+
+    .hero-content {
+      max-width: 700px;
+      padding: clamp(20px, 4vw, 38px) 0 clamp(20px, 4vw, 38px) clamp(20px, 3vw, 30px);
+      border-left: 1px solid rgba(255, 139, 83, .48);
+      animation: rise-in .75s cubic-bezier(.22, 1, .36, 1) both;
+    }
+
+    @keyframes rise-in {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      border-color: rgba(255, 255, 255, .18);
+      background: rgba(10, 12, 18, .72);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
+    }
+
+    h1 {
+      font-size: clamp(54px, 10vw, 112px);
+      letter-spacing: -.075em;
+      text-shadow: 0 12px 48px rgba(0, 0, 0, .35);
+    }
+
+    h1 span {
+      width: fit-content;
+      color: transparent;
+      background: linear-gradient(100deg, #ffbd83 0%, #ff7437 52%, #ff4f24 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      filter: drop-shadow(0 10px 32px rgba(255, 90, 31, .2));
+    }
+
+    .hero-copy { max-width: 550px; color: #c9d0dc; }
+
+    .hero-stats {
+      display: flex;
+      gap: 0;
+      margin: 0 0 28px;
+    }
+
+    .hero-stats div {
+      min-width: 96px;
+      padding: 0 20px;
+      border-right: 1px solid rgba(255, 255, 255, .14);
+    }
+
+    .hero-stats div:first-child { padding-left: 0; }
+    .hero-stats div:last-child { border: 0; }
+    .hero-stats strong { display: block; font-size: 25px; line-height: 1.1; }
+    .hero-stats span { color: var(--muted); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+
+    .button {
+      min-height: 54px;
+      padding-inline: 23px;
+      border-radius: 14px;
+      box-shadow: 0 12px 32px rgba(255, 79, 29, .22), inset 0 1px 0 rgba(255, 255, 255, .24);
+    }
+
+    .button:hover { box-shadow: 0 16px 40px rgba(255, 79, 29, .34), inset 0 1px 0 rgba(255, 255, 255, .3); }
+
+    main { padding-block: 54px 88px; }
+
+    .section-heading { margin: 0 0 24px; }
+    .section-heading h2 { font-size: clamp(30px, 4.4vw, 46px); }
+    .section-heading p { color: #b0b8c8; }
+
+    .game-tools {
+      padding: 16px;
+      border: 1px solid rgba(255, 255, 255, .085);
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, .015));
+      box-shadow: 0 16px 50px rgba(0, 0, 0, .16);
+    }
+
+    .search-box { background: rgba(8, 11, 17, .72); }
+    .filter-button { background: rgba(8, 11, 17, .72); }
+    .filter-button[aria-pressed="true"] { box-shadow: 0 0 20px rgba(67, 217, 232, .12); }
+
+    .games { gap: 20px; }
+    .game-tile { min-height: 350px; }
+
+    .game-card {
+      width: 100%;
+      min-height: 350px;
+      border-color: rgba(255, 255, 255, .13);
+      border-radius: 24px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, .22);
+    }
+
+    .game-card::after {
+      background:
+        linear-gradient(0deg, rgba(5, 7, 11, .98) 0%, rgba(5, 7, 11, .7) 42%, rgba(5, 7, 11, .08) 100%),
+        linear-gradient(120deg, rgba(255, 255, 255, .08), transparent 46%);
+    }
+
+    .game-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255, 255, 255, .28);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, .38);
+    }
+
+    .game-info h3 { font-size: clamp(25px, 3.1vw, 36px); }
+    .game-info p { color: #d7dce5; }
+    .play { text-shadow: 0 1px 12px rgba(0, 0, 0, .65); }
+
+    .favorite-button {
+      top: 16px;
+      right: 16px;
+      min-width: 46px;
+      min-height: 46px;
+      border-color: rgba(255, 255, 255, .2);
+      border-radius: 14px;
+      font-size: 19px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .2);
+    }
+
+    .empty-state { background: rgba(255, 255, 255, .025); }
+
+    .features {
+      position: relative;
+      overflow: hidden;
+      margin-top: 72px;
+      border-color: rgba(255, 255, 255, .1);
+      border-radius: 26px;
+      background:
+        radial-gradient(80% 130% at 0% 0%, rgba(255, 90, 31, .1), transparent 58%),
+        var(--surface);
+      box-shadow: 0 24px 72px rgba(0, 0, 0, .2);
+    }
+
+    .features img {
+      border: 1px solid rgba(255, 255, 255, .1);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, .25);
+    }
+
+    footer { color: #8993a5; }
+
+    @media (max-width: 700px) {
+      .wrap { width: min(100% - 32px, 540px); }
+      .hero { min-height: 620px; min-height: min(720px, 84svh); padding-block: 62px; }
+      .hero-content { padding-left: 18px; }
+      .hero::before {
+        background:
+          linear-gradient(0deg, var(--bg) 0%, rgba(9, 11, 16, .68) 45%, rgba(9, 11, 16, .25)),
+          url("hotdrift-hero.jpg") 61% center / cover no-repeat;
+      }
+      .hero-stats div { min-width: 82px; padding-inline: 13px; }
+      .game-tools { grid-template-columns: 1fr; padding: 12px; }
+      .filter-row { gap: 7px; }
+      .filter-button { min-height: 38px; padding-inline: 11px; }
+      .game-tile, .game-card { min-height: 300px; }
+      .features { margin-top: 48px; }
+    }
+
   </style>
 </head>
 
@@ -604,6 +832,11 @@
       <p class="hero-copy">
         Oyununu seç, sahaya çık. HOT DRİFT, OSM GO ve TEL ÖRGÜ MAHALLE seni bekliyor.
       </p>
+      <div class="hero-stats" aria-label="Portal istatistikleri">
+        <div><strong>3</strong><span>oyun</span></div>
+        <div><strong>3</strong><span>proje</span></div>
+        <div><strong>∞</strong><span>eğlence</span></div>
+      </div>
       <a class="button" href="#oyunlar">
         Oyunları keşfet <span aria-hidden="true">↓</span>
       </a>
