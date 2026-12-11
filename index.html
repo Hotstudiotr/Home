@@ -514,6 +514,87 @@
       object-fit: cover;
     }
 
+    .model-section,
+    .updates-section {
+      margin-top: 72px;
+    }
+
+    .model-panel {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+      align-items: center;
+      gap: 28px;
+      padding: clamp(22px, 4vw, 38px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(191, 143, 82, .09), rgba(17, 21, 30, .96) 48%);
+    }
+
+    .model-panel h2,
+    .updates-heading h2 {
+      margin: 0 0 12px;
+      font-size: clamp(26px, 4vw, 38px);
+      letter-spacing: -.045em;
+      line-height: 1.1;
+    }
+
+    .model-panel p { color: var(--muted); }
+
+    .model-viewer {
+      display: block;
+      width: 100%;
+      height: clamp(280px, 38vw, 420px);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .1);
+      border-radius: 18px;
+      background:
+        radial-gradient(ellipse at 50% 85%, rgba(191, 143, 82, .2), transparent 58%),
+        linear-gradient(155deg, #181a20, #0d1016);
+      --poster-color: transparent;
+    }
+
+    .model-hint { margin: 10px 0 0; font-size: 12px; }
+
+    .updates-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .updates-heading p { margin: 0; color: var(--muted); }
+
+    .updates-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .update-card {
+      min-height: 170px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, .012));
+    }
+
+    .update-card time {
+      display: inline-block;
+      margin-bottom: 12px;
+      color: var(--orange);
+      font-size: 11px;
+      font-weight: 850;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .update-card h3 { margin: 0 0 7px; font-size: 16px; }
+    .update-card p { margin: 0; color: var(--muted); font-size: 13px; }
+
     footer {
       padding: 22px 0 34px;
       border-top: 1px solid var(--border);
@@ -845,6 +926,12 @@
       .filter-button { min-height: 38px; padding-inline: 11px; }
       .game-tile, .game-card { min-height: 300px; }
       .features { margin-top: 48px; }
+      .model-section, .updates-section { margin-top: 48px; }
+      .model-panel, .updates-list { grid-template-columns: 1fr; }
+      .model-panel { gap: 18px; padding: 18px; }
+      .model-viewer { height: 300px; }
+      .updates-heading { display: block; }
+      .updates-heading p { margin-top: 8px; }
     }
 
   </style>
@@ -993,6 +1080,64 @@
         loading="lazy"
       >
     </section>
+
+    <section class="model-section" id="esek-model" aria-labelledby="model-title">
+      <div class="section-heading">
+        <div>
+          <span class="game-tag">Eşek Beslemece · 3D</span>
+          <h2 id="model-title">Modeli yakından incele</h2>
+        </div>
+        <p>Modeli sürükleyerek döndür, yakınlaştırmak için kaydır.</p>
+      </div>
+      <div class="model-panel">
+        <div>
+          <h2>Eşek Beslemece</h2>
+          <p>Projeden alınan 3D modeli tarayıcıda döndürüp inceleyebilirsin. Model dosyası kaynak depoda durur; portala oyun dosyası kopyalanmaz.</p>
+          <a class="button" href="https://github.com/hamudenes9-debug/Esekbeslemece" target="_blank" rel="noopener noreferrer">Projeyi GitHub’da aç <span aria-hidden="true">↗</span></a>
+          <p class="model-hint">Görüntüleyici yüklenmezse <a href="https://raw.githubusercontent.com/hamudenes9-debug/Esekbeslemece/main/donkey.glb" target="_blank" rel="noopener noreferrer">3D model dosyasını aç</a>.</p>
+        </div>
+        <model-viewer
+          class="model-viewer"
+          src="https://raw.githubusercontent.com/hamudenes9-debug/Esekbeslemece/main/donkey.glb"
+          alt="Eşek Beslemece projesindeki döndürülebilir 3D eşek modeli"
+          camera-controls
+          auto-rotate
+          auto-rotate-delay="900"
+          rotation-per-second="18deg"
+          shadow-intensity="1"
+          exposure="1.05"
+          loading="lazy"
+          reveal="auto"
+        ></model-viewer>
+      </div>
+    </section>
+
+    <section class="updates-section" id="updates" aria-labelledby="updates-title">
+      <div class="updates-heading">
+        <div>
+          <span class="game-tag">Gelişim günlüğü</span>
+          <h2 id="updates-title">Son güncellemeler</h2>
+        </div>
+        <p>Yeni eklenenler ve yapılan düzenlemeler.</p>
+      </div>
+      <ol class="updates-list">
+        <li class="update-card">
+          <time datetime="2026-12-11">11 Ara 2026</time>
+          <h3>Portal yenilendi</h3>
+          <p>Arama, kategori filtreleri ve favori listesi eklendi; arayüz mobil için düzenlendi.</p>
+        </li>
+        <li class="update-card">
+          <time datetime="2026-12-11">11 Ara 2026</time>
+          <h3>Yeni projeler</h3>
+          <p>Yetimhane, Eşek Beslemece ve HOT Doner portalda ayrı proje kartlarıyla listelendi.</p>
+        </li>
+        <li class="update-card">
+          <time datetime="2026-12-11">11 Ara 2026</time>
+          <h3>Topluluk bağlantıları</h3>
+          <p>YouTube ve WhatsApp bağlantıları eklendi; sosyal bağlantılar alt bilgiye taşındı.</p>
+        </li>
+      </ol>
+    </section>
   </main>
 
   <footer>
@@ -1090,5 +1235,6 @@
       render();
     })();
   </script>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
 </body>
 </html>
