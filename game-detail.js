@@ -1,4 +1,15 @@
 (() => {
+  const fullscreenButton = document.querySelector("[data-fullscreen]");
+  fullscreenButton?.addEventListener("click", async () => {
+    const target = document.querySelector("#detail-hero");
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await target?.requestFullscreen();
+    } catch (_) {}
+  });
+})();
+
+(() => {
   const slug = document.body.dataset.gameSlug;
   const output = document.querySelector("[data-view-count]");
   if (!slug || !output) return;

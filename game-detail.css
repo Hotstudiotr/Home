@@ -33,10 +33,12 @@ a { color: inherit; }
   margin: auto;
   border-bottom: 1px solid var(--line);
 }
-.detail-brand { display: flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 850; letter-spacing: .11em; text-transform: uppercase; }
-.detail-logo { display: block; width: 177px; height: 42px; }
-.detail-nav a.back-link { color: var(--muted); font-size: 13px; font-weight: 750; text-decoration: none; }
-.detail-nav a.back-link:hover { color: var(--text); }
+.detail-brand { color: #fff; font-family: "Bitcount Grid Double", monospace; font-size: clamp(22px, 3vw, 34px); font-weight: 700; letter-spacing: .025em; line-height: 1; text-decoration: none; text-shadow: 0 0 24px rgba(255,110,48,.35); }
+.detail-nav-actions { display: flex; align-items: center; gap: 8px; }
+.icon-link { display: grid; width: 42px; height: 42px; place-items: center; padding: 0; border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.045); cursor: pointer; }
+.icon-link:hover { background: rgba(255,255,255,.12); }
+.icon-link img { display: block; width: 24px; height: 24px; object-fit: contain; }
+.icon-link:focus-visible { outline: 3px solid var(--ice); outline-offset: 3px; }
 .detail-wrap { width: min(1160px, calc(100% - 40px)); margin: 34px auto 70px; }
 .breadcrumb { margin: 0 0 16px; color: var(--muted); font-size: 13px; }
 .breadcrumb a { text-decoration: none; }
@@ -78,7 +80,10 @@ h1 { margin: 0; font-size: clamp(38px, 7vw, 72px); font-weight: 950; letter-spac
 .detail-footer a { text-decoration: none; }
 :focus-visible { outline: 3px solid var(--ice); outline-offset: 4px; }
 @media (max-width: 720px) {
-  .detail-nav { min-height: 64px; }
+  .detail-nav { min-height: 64px; width: calc(100% - 24px); gap: 8px; }
+  .detail-nav-actions { gap: 5px; }
+  .icon-link { width: 36px; height: 36px; border-radius: 10px; }
+  .icon-link img { width: 21px; height: 21px; }
   .detail-wrap { margin-top: 22px; }
   .detail-hero { grid-template-columns: 1fr; min-height: 0; padding: 22px; border-radius: 22px; }
   .detail-art { min-height: 240px; order: -1; }
