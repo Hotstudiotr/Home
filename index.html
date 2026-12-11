@@ -252,6 +252,111 @@
       gap: 18px;
     }
 
+    .game-tools {
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) auto;
+      align-items: center;
+      gap: 14px;
+      margin: 0 0 18px;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 14px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: var(--surface);
+      color: var(--muted);
+    }
+
+    .search-box input {
+      width: 100%;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      color: var(--text);
+      background: transparent;
+      font: inherit;
+    }
+
+    .search-box input::placeholder { color: var(--muted); }
+    .search-box:focus-within { border-color: var(--cyan); }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-button, .favorite-button {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--muted);
+      background: var(--surface);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 750;
+      cursor: pointer;
+      transition: color .18s ease, background .18s ease, border-color .18s ease;
+    }
+
+    .filter-button { min-height: 40px; padding: 0 13px; }
+    .filter-button:hover, .filter-button[aria-pressed="true"] {
+      border-color: rgba(67, 217, 232, .55);
+      color: var(--text);
+      background: rgba(67, 217, 232, .12);
+    }
+
+    .game-tile { position: relative; min-width: 0; }
+    .game-tile[hidden] { display: none; }
+
+    .favorite-button {
+      position: absolute;
+      z-index: 2;
+      top: 14px;
+      right: 14px;
+      min-width: 42px;
+      min-height: 42px;
+      padding: 0 12px;
+      border-radius: 12px;
+      color: white;
+      background: rgba(9, 11, 16, .76);
+      backdrop-filter: blur(8px);
+    }
+
+    .favorite-button[aria-pressed="true"] {
+      border-color: rgba(255, 90, 31, .65);
+      color: #ffb08e;
+      background: rgba(255, 90, 31, .2);
+    }
+
+    .results-count {
+      grid-column: 1 / -1;
+      margin: -4px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      margin: 0;
+      padding: 24px;
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .filter-button:focus-visible, .favorite-button:focus-visible,
+    .search-box:focus-within {
+      outline: 2px solid var(--cyan);
+      outline-offset: 3px;
+    }
+
     .game-card {
       position: relative;
       display: flex;
@@ -422,6 +527,10 @@
           url("hotdrift-hero.jpg") 58% center / cover no-repeat;
       }
 
+      .game-tools {
+        grid-template-columns: 1fr;
+      }
+
       .section-heading {
         display: block;
       }
@@ -490,45 +599,58 @@
         <p>Bir kart seç ve oyunu yeni sayfada aç. İndirme gerekmez.</p>
       </div>
 
-      <div class="games">
-        <a
-          class="game-card drift"
-          href="https://hamudenes9-debug.github.io/Araba/HOT_DRIFT/"
-          aria-label="HOT DRİFT oyununu aç"
-        >
-          <div class="game-info">
-            <span class="game-tag">Drift yarışı</span>
-            <h3>HOT DRİFT</h3>
-            <p>Direksiyona geç, virajları al ve driftini göster.</p>
-            <span class="play">Oyunu aç <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
+      <div class="game-tools" aria-label="Oyunları ara ve filtrele">
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input id="game-search" type="search" placeholder="Oyun ara…" autocomplete="off" aria-label="Oyun ara">
+        </label>
+        <div class="filter-row" role="group" aria-label="Kategori filtresi">
+          <button class="filter-button" type="button" data-filter="all" aria-pressed="true">Tümü</button>
+          <button class="filter-button" type="button" data-filter="drift" aria-pressed="false">Yarış</button>
+          <button class="filter-button" type="button" data-filter="fps" aria-pressed="false">FPS</button>
+          <button class="filter-button" type="button" data-filter="action" aria-pressed="false">Aksiyon</button>
+          <button class="filter-button" id="favorites-filter" type="button" aria-pressed="false">☆ Favoriler</button>
+        </div>
+        <p class="results-count" id="results-count" aria-live="polite"></p>
+      </div>
 
-        <a
-          class="game-card osm"
-          href="https://hamudenes9-debug.github.io/Osmgo/"
-          aria-label="OSM GO oyununu aç"
-        >
-          <div class="game-info">
-            <span class="game-tag">FPS · Hayatta kalma</span>
-            <h3>OSM GO</h3>
-            <p>Çöl Operasyonu'nda açık haritada hayatta kal. Silahını seç, ekipmanını yönet ve göreve başla.</p>
-            <span class="play">Oyunu aç <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
+      <div class="games" id="game-list">
+        <div class="game-tile" data-categories="drift yarış" data-search="hot drift yarış araba sürüş">
+          <button class="favorite-button" type="button" aria-label="HOT DRİFT favorilere ekle" aria-pressed="false">☆</button>
+          <a class="game-card drift" href="https://hamudenes9-debug.github.io/Araba/HOT_DRIFT/" aria-label="HOT DRİFT oyununu aç">
+            <div class="game-info">
+              <span class="game-tag">Drift yarışı</span>
+              <h3>HOT DRİFT</h3>
+              <p>Direksiyona geç, virajları al ve driftini göster.</p>
+              <span class="play">Oyunu aç <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </div>
 
-        <a
-          class="game-card ensgo"
-          href="https://hamudenes9-debug.github.io/Ensgo/"
-          aria-label="TEL ÖRGÜ MAHALLE oyununu aç"
-        >
-          <div class="game-info">
-            <span class="game-tag">Aksiyon · FPS</span>
-            <h3>TEL ÖRGÜ MAHALLE</h3>
-            <p>Dalgalar halinde gelen düşmanlara karşı mahalleyi savun. Hazırlan, nişan al ve hayatta kal.</p>
-            <span class="play">Oyunu aç <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
+        <div class="game-tile" data-categories="fps survival" data-search="osm go fps hayatta kalma çöl operasyon">
+          <button class="favorite-button" type="button" aria-label="OSM GO favorilere ekle" aria-pressed="false">☆</button>
+          <a class="game-card osm" href="https://hamudenes9-debug.github.io/Osmgo/" aria-label="OSM GO oyununu aç">
+            <div class="game-info">
+              <span class="game-tag">FPS · Hayatta kalma</span>
+              <h3>OSM GO</h3>
+              <p>Çöl Operasyonu'nda açık haritada hayatta kal. Silahını seç, ekipmanını yönet ve göreve başla.</p>
+              <span class="play">Oyunu aç <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </div>
+
+        <div class="game-tile" data-categories="fps action" data-search="tel örgü mahalle fps aksiyon savunma">
+          <button class="favorite-button" type="button" aria-label="TEL ÖRGÜ MAHALLE favorilere ekle" aria-pressed="false">☆</button>
+          <a class="game-card ensgo" href="https://hamudenes9-debug.github.io/Ensgo/" aria-label="TEL ÖRGÜ MAHALLE oyununu aç">
+            <div class="game-info">
+              <span class="game-tag">Aksiyon · FPS</span>
+              <h3>TEL ÖRGÜ MAHALLE</h3>
+              <p>Dalgalar halinde gelen düşmanlara karşı mahalleyi savun. Hazırlan, nişan al ve hayatta kal.</p>
+              <span class="play">Oyunu aç <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </div>
+        <p class="empty-state" id="empty-state" hidden>Bu aramayla eşleşen oyun bulunamadı.</p>
       </div>
     </section>
 
@@ -557,6 +679,82 @@
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+  <script>
+    (() => {
+      const search = document.getElementById("game-search");
+      const tiles = [...document.querySelectorAll(".game-tile")];
+      const filters = [...document.querySelectorAll("[data-filter]")];
+      const favoritesToggle = document.getElementById("favorites-filter");
+      const count = document.getElementById("results-count");
+      const empty = document.getElementById("empty-state");
+      const storageKey = "hot-studio-favorite-games";
+      let activeFilter = "all";
+      let favoritesOnly = false;
+      let favorites = new Set();
+
+      try {
+        favorites = new Set(JSON.parse(localStorage.getItem(storageKey) || "[]"));
+      } catch (_) {
+        favorites = new Set();
+      }
+
+      const titleOf = tile => tile.querySelector("h3").textContent.trim();
+      const normalize = value => value.toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+      function render() {
+        const query = normalize(search.value.trim());
+        let visible = 0;
+        for (const tile of tiles) {
+          const title = titleOf(tile);
+          const categories = tile.dataset.categories.split(/\s+/);
+          const haystack = normalize(`${title} ${tile.dataset.search}`);
+          const matches = (!query || haystack.includes(query))
+            && (activeFilter === "all" || categories.includes(activeFilter))
+            && (!favoritesOnly || favorites.has(title));
+          tile.hidden = !matches;
+          if (matches) visible++;
+        }
+        count.textContent = `${visible} / ${tiles.length} oyun gösteriliyor`;
+        empty.hidden = visible > 0;
+      }
+
+      for (const tile of tiles) {
+        const title = titleOf(tile);
+        const button = tile.querySelector(".favorite-button");
+        const updateButton = () => {
+          const selected = favorites.has(title);
+          button.textContent = selected ? "★" : "☆";
+          button.setAttribute("aria-pressed", String(selected));
+          button.setAttribute("aria-label", `${title} ${selected ? "favorilerden çıkar" : "favorilere ekle"}`);
+        };
+        updateButton();
+        button.addEventListener("click", () => {
+          if (favorites.has(title)) favorites.delete(title);
+          else favorites.add(title);
+          try { localStorage.setItem(storageKey, JSON.stringify([...favorites])); } catch (_) {}
+          updateButton();
+          render();
+        });
+      }
+
+      filters.forEach(button => button.addEventListener("click", () => {
+        activeFilter = button.dataset.filter;
+        filters.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+        render();
+      }));
+
+      favoritesToggle.addEventListener("click", () => {
+        favoritesOnly = !favoritesOnly;
+        favoritesToggle.setAttribute("aria-pressed", String(favoritesOnly));
+        favoritesToggle.textContent = favoritesOnly ? "★ Favoriler" : "☆ Favoriler";
+        render();
+      });
+
+      search.addEventListener("input", render);
+      render();
+    })();
   </script>
 </body>
 </html>
