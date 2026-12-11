@@ -572,7 +572,8 @@
 
     .suggest-game {
       display: flex;
-      align-items: center;
+      flex-direction: column;
+      align-items: stretch;
       justify-content: space-between;
       gap: 24px;
       margin-top: 64px;
@@ -587,6 +588,16 @@
     .suggest-game h2 { margin: 0 0 8px; font-size: clamp(24px, 4vw, 34px); letter-spacing: -.04em; }
     .suggest-game p { max-width: 560px; margin: 0; color: var(--muted); }
     .suggest-game .button { flex: 0 0 auto; }
+    .suggestion-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+    .suggestion-field { display: grid; gap: 6px; color: var(--text); font-size: 13px; font-weight: 750; }
+    .suggestion-field input, .suggestion-field textarea { width: 100%; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; color: var(--text); background: rgba(8, 11, 16, .72); font: inherit; }
+    .suggestion-field textarea { min-height: 105px; resize: vertical; }
+    .suggestion-field input:focus-visible, .suggestion-field textarea:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+    .suggestion-wide { grid-column: 1 / -1; }
+    .suggestion-honeypot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .suggestion-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .suggestion-actions .button:disabled { opacity: .55; cursor: wait; }
+    .suggestion-status { min-height: 1.5em; color: var(--muted); font-size: 13px; }
 
     .updates-list {
       display: grid;
@@ -955,7 +966,9 @@
       .model-viewer { height: 300px; }
       .updates-heading { display: block; }
       .updates-heading p { margin-top: 8px; }
-      .suggest-game { align-items: flex-start; flex-direction: column; margin-top: 48px; }
+      .suggest-game { align-items: stretch; flex-direction: column; margin-top: 48px; }
+      .suggestion-form { grid-template-columns: 1fr; }
+      .suggestion-wide { grid-column: auto; }
     }
 
 
@@ -1379,11 +1392,27 @@
       <div>
         <span class="game-tag">Topluluk katkısı</span>
         <h2 id="suggest-title">Oyunu portala öner</h2>
-        <p>Önerini Google Form üzerinden gönder. Her başvuru incelenir; hiçbir oyun otomatik eklenmez, yalnızca onaylananlar portala alınır.</p>
+        <p>Oynanabilir oyun önerini gönder. Her başvuru incelenir; hiçbir oyun otomatik eklenmez, yalnızca onaylananlar portala alınır.</p>
       </div>
-      <a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLSca4X0SdYsKYeSPc5Xf5J_mMnJprdj1YCjB0p3QZ64QL_tv9w/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">
-        Oyun öner <span aria-hidden="true">↗</span>
-      </a>
+      <form class="suggestion-form" id="game-suggestion-form">
+        <label class="suggestion-field">Oyun adı
+          <input name="gameName" type="text" minlength="2" maxlength="100" autocomplete="off" required>
+        </label>
+        <label class="suggestion-field">Oyun bağlantısı (HTTPS)
+          <input name="gameUrl" type="url" maxlength="2048" placeholder="https://…" required>
+        </label>
+        <label class="suggestion-field suggestion-wide">Oyun hakkında
+          <textarea name="description" minlength="10" maxlength="2000" required></textarea>
+        </label>
+        <label class="suggestion-honeypot" aria-hidden="true">Bu alanı boş bırak
+          <input name="website" type="text" tabindex="-1" autocomplete="off">
+        </label>
+        <div class="suggestion-wide" data-recaptcha aria-label="reCAPTCHA doğrulaması"></div>
+        <div class="suggestion-actions suggestion-wide">
+          <button class="button" type="submit">Öneriyi gönder</button>
+          <p class="suggestion-status" data-form-status role="status" aria-live="polite"></p>
+        </div>
+      </form>
     </section>
   </main>
 
@@ -1524,6 +1553,7 @@
       }
     })();
   </script>
+  <script src="suggestion-form.js" defer></script>
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
 </body>
 </html>
