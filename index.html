@@ -419,6 +419,24 @@
       color: #ff9a68;
     }
 
+    .game-card.yetimhane {
+      --card-image:
+        radial-gradient(75% 90% at 80% 10%, rgba(34, 211, 238, .28), transparent 60%),
+        linear-gradient(145deg, #101f29, #151323 60%, #0c1118);
+    }
+
+    .game-card.esek {
+      --card-image:
+        radial-gradient(75% 85% at 75% 10%, rgba(191, 143, 82, .35), transparent 62%),
+        linear-gradient(145deg, #30241a, #1b1713 60%, #111217);
+    }
+
+    .game-card.hotdoner {
+      --card-image:
+        radial-gradient(75% 85% at 75% 10%, rgba(255, 90, 31, .36), transparent 62%),
+        linear-gradient(145deg, #35180f, #211311 60%, #111217);
+    }
+
     .game-info {
       width: 100%;
     }
@@ -595,8 +613,8 @@
   <main class="wrap">
     <section id="oyunlar" aria-labelledby="games-title">
       <div class="section-heading">
-        <h2 id="games-title">Oyununu seç</h2>
-        <p>Bir kart seç ve oyunu yeni sayfada aç. İndirme gerekmez.</p>
+        <h2 id="games-title">Oyunlar ve projeler</h2>
+        <p>Oyunları başlat veya diğer projeleri keşfet.</p>
       </div>
 
       <div class="game-tools" aria-label="Oyunları ara ve filtrele">
@@ -609,6 +627,8 @@
           <button class="filter-button" type="button" data-filter="drift" aria-pressed="false">Yarış</button>
           <button class="filter-button" type="button" data-filter="fps" aria-pressed="false">FPS</button>
           <button class="filter-button" type="button" data-filter="action" aria-pressed="false">Aksiyon</button>
+          <button class="filter-button" type="button" data-filter="project" aria-pressed="false">Projeler</button>
+          <button class="filter-button" type="button" data-filter="3d" aria-pressed="false">3D</button>
           <button class="filter-button" id="favorites-filter" type="button" aria-pressed="false">☆ Favoriler</button>
         </div>
         <p class="results-count" id="results-count" aria-live="polite"></p>
@@ -647,6 +667,42 @@
               <h3>TEL ÖRGÜ MAHALLE</h3>
               <p>Dalgalar halinde gelen düşmanlara karşı mahalleyi savun. Hazırlan, nişan al ve hayatta kal.</p>
               <span class="play">Oyunu aç <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </div>
+
+        <div class="game-tile" data-categories="fps project" data-search="yetimhane osm go fps zorluk maç modu">
+          <button class="favorite-button" type="button" aria-label="Yetimhane favorilere ekle" aria-pressed="false">☆</button>
+          <a class="game-card yetimhane" href="https://github.com/hamudenes9-debug/Yetimhane" aria-label="Yetimhane deposunu aç">
+            <div class="game-info">
+              <span class="game-tag">FPS · OSM GO</span>
+              <h3>YETİMHANE</h3>
+              <p>Kolay, orta ve zor seviyeler; 1v1–5v5 maç modları olan OSM GO sürümünü keşfet.</p>
+              <span class="play">Depoyu aç <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </div>
+
+        <div class="game-tile" data-categories="project 3d" data-search="eşek beslemece donkey 3d model">
+          <button class="favorite-button" type="button" aria-label="Eşek Beslemece favorilere ekle" aria-pressed="false">☆</button>
+          <a class="game-card esek" href="https://github.com/hamudenes9-debug/Esekbeslemece" aria-label="Eşek Beslemece deposunu aç">
+            <div class="game-info">
+              <span class="game-tag">3D · Model projesi</span>
+              <h3>EŞEK BESLEMECE</h3>
+              <p>Depodaki 3D eşek modelini ve proje dosyalarını görüntüle.</p>
+              <span class="play">Depoyu aç <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </div>
+
+        <div class="game-tile" data-categories="project" data-search="hot doner döner proje">
+          <button class="favorite-button" type="button" aria-label="HOT Doner favorilere ekle" aria-pressed="false">☆</button>
+          <a class="game-card hotdoner" href="https://hamudenes9-debug.github.io/HOTDoner/" aria-label="HOT Doner Pages sayfasını aç">
+            <div class="game-info">
+              <span class="game-tag">Pages projesi</span>
+              <h3>HOT DONER</h3>
+              <p>HOT Doner projesinin yayınlanan GitHub Pages sayfasını aç.</p>
+              <span class="play">Sayfayı aç <span aria-hidden="true">→</span></span>
             </div>
           </a>
         </div>
