@@ -8,14 +8,14 @@
   <title>Hot Studio — Oyun Portalı</title>
   <meta
     name="description"
-    content="Hot Studio oyun portalı: HOT DRİFT ve OSM GO oyunlarını tarayıcında keşfet."
+    content="Hot Studio oyun portalı: HOT DRİFT, OSM GO ve TEL ÖRGÜ MAHALLE oyunlarını tarayıcında keşfet."
   >
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Hot Studio — Oyun Portalı">
   <meta
     property="og:description"
-    content="HOT DRİFT ve OSM GO. Oyununu seç ve hemen oyna."
+    content="HOT DRİFT, OSM GO ve TEL ÖRGÜ MAHALLE. Oyununu seç ve hemen oyna."
   >
   <meta property="og:image" content="hotdrift-hero.jpg">
 
@@ -303,6 +303,17 @@
       --card-image: url("features_preview.png");
     }
 
+    .game-card.ensgo {
+      --card-image:
+        radial-gradient(80% 85% at 75% 22%, rgba(255, 115, 56, .42), transparent 62%),
+        radial-gradient(80% 90% at 12% 100%, rgba(167, 67, 38, .42), transparent 65%),
+        linear-gradient(155deg, #211511 0%, #181519 48%, #10121a 100%);
+    }
+
+    .game-card.ensgo .game-tag {
+      color: #ff9a68;
+    }
+
     .game-info {
       width: 100%;
     }
@@ -464,7 +475,7 @@
       <p class="eyebrow">Hot Studio oyun portalı</p>
       <h1 id="hero-title">Oyuna geç.<span>Gazı kökle.</span></h1>
       <p class="hero-copy">
-        Yarışını seç, sahaya çık. HOT DRİFT ve OSM GO seni bekliyor.
+        Oyununu seç, sahaya çık. HOT DRİFT, OSM GO ve TEL ÖRGÜ MAHALLE seni bekliyor.
       </p>
       <a class="button" href="#oyunlar">
         Oyunları keşfet <span aria-hidden="true">↓</span>
@@ -502,6 +513,19 @@
             <span class="game-tag">Futbol menajerliği</span>
             <h3>OSM GO</h3>
             <p>Takımını kur, taktiklerini belirle ve mücadeleye başla.</p>
+            <span class="play">Oyunu aç <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a
+          class="game-card ensgo"
+          href="https://hamudenes9-debug.github.io/Ensgo/"
+          aria-label="TEL ÖRGÜ MAHALLE oyununu aç"
+        >
+          <div class="game-info">
+            <span class="game-tag">Aksiyon · FPS</span>
+            <h3>TEL ÖRGÜ MAHALLE</h3>
+            <p>Dalgalar halinde gelen düşmanlara karşı mahalleyi savun. Hazırlan, nişan al ve hayatta kal.</p>
             <span class="play">Oyunu aç <span aria-hidden="true">→</span></span>
           </div>
         </a>
