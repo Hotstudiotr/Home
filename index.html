@@ -523,9 +523,45 @@
 
     .footer-inner {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 18px;
+      flex-wrap: wrap;
     }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      display: inline-flex;
+      min-height: 40px;
+      align-items: center;
+      gap: 8px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, .025);
+      font-size: 12px;
+      font-weight: 750;
+      text-decoration: none;
+      transition: color .18s ease, border-color .18s ease, background .18s ease;
+    }
+
+    .footer-links a:hover,
+    .footer-links a:focus-visible {
+      border-color: rgba(255, 255, 255, .28);
+      color: var(--text);
+      background: rgba(255, 255, 255, .07);
+    }
+
+    .footer-links .youtube-link:hover { border-color: rgba(255, 90, 31, .55); }
+    .footer-links .whatsapp-link:hover { border-color: rgba(37, 211, 102, .55); }
 
     @media (max-width: 700px) {
       .wrap {
@@ -962,7 +998,16 @@
   <footer>
     <div class="wrap footer-inner">
       <span>© <span id="year"></span> Hot Studio</span>
-      <a class="nav-link" href="#top">Başa dön ↑</a>
+      <nav class="footer-links" aria-label="Sosyal ve yardımcı bağlantılar">
+        <a class="youtube-link" href="https://youtube.com/@hotgamestudio0?si=GK42qhOT7N21OfcW" target="_blank" rel="noopener noreferrer" aria-label="Hot Games Studio YouTube kanalını aç">
+          <span aria-hidden="true">▶</span> YouTube
+        </a>
+        <a class="whatsapp-link" href="https://chat.whatsapp.com/Ij0faTuMqQkGK93SkPrEFW" target="_blank" rel="noopener noreferrer" aria-label="Hot Studio WhatsApp grubuna katıl">
+          <span aria-hidden="true">◉</span> WhatsApp
+        </a>
+        <a href="https://hamudenes9-debug.github.io/Home/" aria-label="Yedek menüyü aç">Yedek menü ↗</a>
+        <a href="#top">Başa dön ↑</a>
+      </nav>
     </div>
   </footer>
 
