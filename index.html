@@ -1160,8 +1160,8 @@
         Oyununu seç, sahaya çık. HOT DRİFT, OSM GO ve TEL ÖRGÜ MAHALLE seni bekliyor.
       </p>
       <div class="hero-stats" aria-label="Portal istatistikleri">
-        <div><strong>3</strong><span>oyun</span></div>
-        <div><strong>3</strong><span>proje</span></div>
+        <div><strong>4</strong><span>oyun sayfası</span></div>
+        <div><strong>2</strong><span>proje</span></div>
         <div><strong>∞</strong><span>eğlence</span></div>
       </div>
       <a class="button" href="#oyunlar">
@@ -1209,6 +1209,7 @@
           <button class="filter-button" type="button" data-filter="action" aria-pressed="false">Aksiyon</button>
           <button class="filter-button" type="button" data-filter="project" aria-pressed="false">Projeler</button>
           <button class="filter-button" type="button" data-filter="3d" aria-pressed="false">3D</button>
+          <button class="filter-button" type="button" data-filter="sim" aria-pressed="false">Simülasyon</button>
           <button class="filter-button" id="favorites-filter" type="button" aria-pressed="false">☆ Favoriler</button>
         </div>
         <p class="results-count" id="results-count" aria-live="polite"></p>
@@ -1263,14 +1264,14 @@
           </a>
         </div>
 
-        <div class="game-tile" data-categories="project 3d" data-search="eşek beslemece donkey 3d model">
-          <button class="favorite-button" type="button" aria-label="Eşek Beslemece favorilere ekle" aria-pressed="false">☆</button>
-          <a class="game-card esek" href="https://github.com/hamudenes9-debug/Esekbeslemece" aria-label="Eşek Beslemece deposunu aç">
+        <div class="game-tile" data-categories="3d sim" data-search="kanatlı eşek çiftliği eşek besleme simülasyon büyüt uçma">
+          <button class="favorite-button" type="button" aria-label="Kanatlı Eşek Çiftliği favorilere ekle" aria-pressed="false">☆</button>
+          <a class="game-card esek" href="https://hamudenes9-debug.github.io/Esekbeslemece/" aria-label="Kanatlı Eşek Çiftliği oyununu aç">
             <div class="game-info">
-              <span class="game-tag">3D · Model projesi</span>
-              <h3>EŞEK BESLEMECE</h3>
-              <p>Depodaki 3D eşek modelini ve proje dosyalarını görüntüle.</p>
-              <span class="play">Depoyu aç <span aria-hidden="true">→</span></span>
+              <span class="game-tag">3D · Simülasyon</span>
+              <h3>KANATLI EŞEK ÇİFTLİĞİ</h3>
+              <p>Eşeğini sahiplen, besle ve büyüt. Seviye atladıkça kanatları çıksın, çiftlikte uçsun!</p>
+              <span class="play">Oyunu aç <span aria-hidden="true">→</span></span>
             </div>
           </a>
         </div>
@@ -1308,16 +1309,16 @@
     <section class="model-section" id="esek-model" aria-labelledby="model-title">
       <div class="section-heading">
         <div>
-          <span class="game-tag">Eşek Beslemece · 3D</span>
+          <span class="game-tag">Kanatlı Eşek Çiftliği · 3D</span>
           <h2 id="model-title">Modeli yakından incele</h2>
         </div>
         <p>Modeli sürükleyerek döndür, yakınlaştırmak için kaydır.</p>
       </div>
       <div class="model-panel">
         <div>
-          <h2>Eşek Beslemece</h2>
-          <p>Projeden alınan 3D modeli tarayıcıda döndürüp inceleyebilirsin. Model dosyası kaynak depoda durur; portala oyun dosyası kopyalanmaz.</p>
-          <a class="button" href="https://github.com/hamudenes9-debug/Esekbeslemece" target="_blank" rel="noopener noreferrer">Projeyi GitHub’da aç <span aria-hidden="true">↗</span></a>
+          <h2>Kanatlı Eşek Çiftliği</h2>
+          <p>Çiftlikte eşeğini besleyip büyütürken 3D modelini de döndürerek incele. Oyun ayrı Pages adresinden açılır; model dosyasını bu portala kopyalamıyoruz.</p>
+          <a class="button" href="https://hamudenes9-debug.github.io/Esekbeslemece/" target="_blank" rel="noopener noreferrer">Oyunu oyna <span aria-hidden="true">↗</span></a>
           <p class="model-hint">Görüntüleyici yüklenmezse <a href="https://raw.githubusercontent.com/hamudenes9-debug/Esekbeslemece/main/donkey.glb" target="_blank" rel="noopener noreferrer">3D model dosyasını aç</a>.</p>
         </div>
         <model-viewer
@@ -1345,6 +1346,11 @@
         <p>Yeni eklenenler ve yapılan düzenlemeler.</p>
       </div>
       <ol class="updates-list">
+        <li class="update-card">
+          <time datetime="2026-12-11">11 Ara 2026</time>
+          <h3>Yeni oyun: Kanatlı Eşek Çiftliği</h3>
+          <p>Eşeğini sahiplenip büyüttüğün 3D simülasyon oyunu Pages’te yayında.</p>
+        </li>
         <li class="update-card">
           <time datetime="2026-12-11">11 Ara 2026</time>
           <h3>Portal yenilendi</h3>
