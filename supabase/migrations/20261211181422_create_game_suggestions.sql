@@ -9,4 +9,4 @@ create table if not exists public.game_suggestions (
 
 alter table public.game_suggestions enable row level security;
 revoke all on table public.game_suggestions from anon, authenticated;
--- Submissions are inserted only by the server-side Edge Function after CAPTCHA verification.
+-- Submissions are inserted only by the server-side Edge Function after validation and rate limiting.
