@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>HAMUDENES9 — Oyun Portalı</title>
+<title>Hot Studio — Oyun Portalı</title>
 <meta name="description" content="Tarayıcıda oynanan 3D oyunlar: HOT DRİFT drift yarışı ve OSM GO. Kurulum yok, hesap yok — tıkla ve oyna.">
-<meta property="og:title" content="HAMUDENES9 — Oyun Portalı">
-<meta property="og:description" content="HOT DRİFT · OSM GO — tarayıcıda oynanan 3D oyunlar.">
+<meta property="og:title" content="Hot Studio — Oyun Portalı">
+<meta property="og:description" content="HOT DRİFT · OSM GO · TEL ÖRGÜ MAHALLE — tarayıcı oyunları.">
 <meta property="og:image" content="hotdrift-hero.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff4d00'/%3E%3Cpath d='M18 44V20h6v9h16v-9h6v24h-6v-9H24v9z' fill='%23fff'/%3E%3C/svg%3E">
 <style>
@@ -334,7 +334,14 @@ section{position:relative;z-index:2}
   filter:drop-shadow(0 0 22px rgba(34,211,238,.55));
 }
 
-/* "yakında" kartı */
+/* TEL ÖRGÜ MAHALLE — grafik kart */
+.art-fill.ensgo{
+  background:
+    radial-gradient(80% 85% at 75% 22%,rgba(255,115,56,.3),transparent 62%),
+    radial-gradient(80% 90% at 12% 100%,rgba(167,67,38,.34),transparent 65%),
+    linear-gradient(155deg,#211511 0%,#181519 48%,#10121a 100%);
+}
+
 .card.soon{
   min-height:220px;border-style:dashed;border-color:rgba(255,255,255,.13);
   background:linear-gradient(160deg,rgba(255,255,255,.028),transparent);
@@ -449,7 +456,7 @@ section{position:relative;z-index:2}
 <nav class="nav" id="nav">
   <a class="logo" href="#top" aria-label="Ana sayfa">
     <span class="logo-mark">HD</span>
-    <span class="logo-txt"><strong>HAMUDENES9</strong><span>Oyun Portalı</span></span>
+    <span class="logo-txt"><strong>HOT STUDIO</strong><span>Oyun Portalı</span></span>
   </a>
   <div class="nav-links">
     <a href="#oyunlar">Oyunlar</a>
@@ -572,16 +579,38 @@ section{position:relative;z-index:2}
         </div>
       </div>
     </a>
-  </div>
 
-  <!-- yakında -->
-  <div class="games" style="grid-template-columns:1fr;margin-top:18px">
-    <div class="card soon reveal" aria-disabled="true">
-      <div class="card-body">
-        <h3 class="card-title">🛠️ Sıradaki oyun</h3>
-        <p class="card-desc">Yeni oyunlar burada listelenecek. Şu an yapım aşamasında.</p>
+    <!-- TEL ÖRGÜ MAHALLE -->
+    <a class="card reveal" href="https://hamudenes9-debug.github.io/Ensgo/" data-tilt>
+      <div class="card-art">
+        <div class="art-fill ensgo"></div>
+        <svg class="art-mark" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+          <path d="M42 158V78l58-40 58 40v80H42Z" stroke="rgba(255,255,255,.82)" stroke-width="5"/>
+          <path d="M72 158v-48h56v48M30 88l70-50 70 50" stroke="rgba(255,135,75,.9)" stroke-width="6"/>
+          <path d="M56 92h88M63 108h21M116 108h21M63 124h21M116 124h21" stroke="rgba(255,255,255,.64)" stroke-width="4"/>
+          <circle cx="100" cy="77" r="8" fill="#ff8a4d"/>
+        </svg>
       </div>
-    </div>
+      <div class="card-badges">
+        <span class="badge live">Canlı</span>
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">🏚️ TEL ÖRGÜ MAHALLE</h3>
+        <p class="card-desc">
+          Dalgalar halinde gelen düşmanlara karşı mahalleyi savun.
+          Hazırlan, nişan al ve hayatta kal.
+        </p>
+        <div class="card-foot">
+          <div class="tags">
+            <span class="tag">Aksiyon</span><span class="tag">FPS</span><span class="tag">Mobil</span>
+          </div>
+          <span class="play">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="11" height="11" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            OYNA
+          </span>
+        </div>
+      </div>
+    </a>
   </div>
 </section>
 
@@ -642,7 +671,7 @@ section{position:relative;z-index:2}
 
 <!-- ============================== ALT BİLGİ ============================== -->
 <footer class="wrap foot">
-  <span>© <span id="yil">2026</span> HAMUDENES9 · tüm oyunlar tarayıcıda çalışır.</span>
+  <span>© <span id="yil">2026</span> HOT STUDIO · tüm oyunlar tarayıcıda çalışır.</span>
   <div class="foot-links">
     <a href="https://github.com/hamudenes9-debug/Araba" target="_blank" rel="noopener">HOT DRİFT kaynak</a>
     <a href="https://github.com/hamudenes9-debug" target="_blank" rel="noopener">GitHub</a>
