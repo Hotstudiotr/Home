@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b10">
+
+  <title>Hot Studio — Oyun Portalı</title>
+  <meta
+    name="description"
+    content="Hot Studio oyun portalı: HOT DRİFT ve OSM GO oyunlarını tarayıcında keşfet."
+  >
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hot Studio — Oyun Portalı">
+  <meta
+    property="og:description"
+    content="HOT DRİFT ve OSM GO. Oyununu seç ve hemen oyna."
+  >
+  <meta property="og:image" content="hotdrift-hero.jpg">
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090b10;
+      --surface: #11151e;
+      --surface-light: #171d29;
+      --text: #f5f7fb;
+      --muted: #a0a8b8;
+      --orange: #ff5a1f;
+      --cyan: #43d9e8;
+      --border: rgba(255, 255, 255, .12);
+      --radius: 22px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+        BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-width: 320px;
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 80% 0%, rgba(255, 90, 31, .13), transparent 34rem),
+        var(--bg);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    .topbar {
+      position: sticky;
+      z-index: 5;
+      top: 0;
+      border-bottom: 1px solid var(--border);
+      background: rgba(9, 11, 16, .82);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 42px;
+      aspect-ratio: 1;
+      place-items: center;
+      border-radius: 13px;
+      color: white;
+      background: linear-gradient(145deg, #ff7a36, #e73518);
+      font-size: 17px;
+      font-weight: 950;
+      box-shadow: 0 8px 26px rgba(255, 90, 31, .25);
+    }
+
+    .brand-name {
+      font-size: 15px;
+      font-weight: 850;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    .nav-link {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .nav-link:hover,
+    .nav-link:focus-visible {
+      color: var(--text);
+    }
+
+    .hero {
+      position: relative;
+      display: grid;
+      min-height: 490px;
+      align-items: center;
+      overflow: hidden;
+      padding-block: 72px;
+      isolation: isolate;
+    }
+
+    .hero::before {
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      background:
+        linear-gradient(90deg, var(--bg) 4%, rgba(9, 11, 16, .86) 42%, rgba(9, 11, 16, .18)),
+        linear-gradient(0deg, var(--bg), transparent 38%),
+        url("hotdrift-hero.jpg") center 42% / cover no-repeat;
+      content: "";
+    }
+
+    .hero-content {
+      max-width: 650px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 20px;
+      padding: 7px 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: #d2d7e2;
+      background: rgba(10, 12, 18, .66);
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #48df87;
+      box-shadow: 0 0 12px rgba(72, 223, 135, .8);
+      content: "";
+    }
+
+    h1 {
+      max-width: 700px;
+      margin: 0;
+      font-size: clamp(46px, 9vw, 92px);
+      font-weight: 950;
+      letter-spacing: -.065em;
+      line-height: .98;
+    }
+
+    h1 span {
+      display: block;
+      color: var(--orange);
+    }
+
+    .hero-copy {
+      max-width: 510px;
+      margin: 22px 0 28px;
+      color: #d0d5df;
+      font-size: clamp(16px, 2vw, 19px);
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 50px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 20px;
+      border: 1px solid transparent;
+      border-radius: 13px;
+      color: white;
+      background: linear-gradient(100deg, #ff541b, #ff7a32);
+      font-size: 14px;
+      font-weight: 850;
+      text-decoration: none;
+      transition: transform .18s ease, filter .18s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .button:focus-visible,
+    .game-card:focus-visible,
+    .nav-link:focus-visible {
+      outline: 3px solid white;
+      outline-offset: 4px;
+    }
+
+    main {
+      padding-block: 28px 76px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin: 20px 0 22px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 40px);
+      letter-spacing: -.04em;
+      line-height: 1.1;
+    }
+
+    .section-heading p {
+      max-width: 390px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .games {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 18px;
+    }
+
+    .game-card {
+      position: relative;
+      display: flex;
+      min-height: 330px;
+      align-items: end;
+      overflow: hidden;
+      padding: clamp(22px, 4vw, 34px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      isolation: isolate;
+      text-decoration: none;
+      transition: transform .2s ease, border-color .2s ease;
+    }
+
+    .game-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, .32);
+    }
+
+    .game-card::before {
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      background: var(--card-image, linear-gradient(135deg, #202735, #10131b));
+      background-position: center;
+      background-size: cover;
+      content: "";
+      transition: transform .35s ease;
+    }
+
+    .game-card:hover::before {
+      transform: scale(1.04);
+    }
+
+    .game-card::after {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(5, 7, 11, .97), rgba(5, 7, 11, .12) 78%);
+      content: "";
+    }
+
+    .game-card.drift {
+      --card-image: url("hotdrift-hero.jpg");
+    }
+
+    .game-card.osm {
+      --card-image: url("features_preview.png");
+    }
+
+    .game-info {
+      width: 100%;
+    }
+
+    .game-tag {
+      display: inline-block;
+      margin-bottom: 10px;
+      color: var(--cyan);
+      font-size: 11px;
+      font-weight: 850;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .drift .game-tag {
+      color: #ff9a68;
+    }
+
+    .game-info h3 {
+      margin: 0 0 8px;
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 900;
+      letter-spacing: -.045em;
+      line-height: 1.05;
+    }
+
+    .game-info p {
+      max-width: 440px;
+      margin: 0;
+      color: #d2d7e0;
+      font-size: 14px;
+    }
+
+    .play {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 20px;
+      color: white;
+      font-size: 13px;
+      font-weight: 850;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 30px;
+      margin-top: 58px;
+      padding: clamp(22px, 4vw, 38px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .features h2 {
+      margin: 0 0 12px;
+      font-size: clamp(25px, 4vw, 34px);
+      letter-spacing: -.04em;
+      line-height: 1.1;
+    }
+
+    .features p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .features img {
+      display: block;
+      width: 100%;
+      max-height: 280px;
+      border-radius: 14px;
+      object-fit: cover;
+    }
+
+    footer {
+      padding: 22px 0 34px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    @media (max-width: 700px) {
+      .wrap {
+        width: min(100% - 32px, 540px);
+      }
+
+      .nav {
+        min-height: 64px;
+      }
+
+      .hero {
+        min-height: 440px;
+        padding-block: 56px;
+      }
+
+      .hero::before {
+        background:
+          linear-gradient(0deg, var(--bg) 0%, rgba(9, 11, 16, .72) 46%, rgba(9, 11, 16, .2)),
+          url("hotdrift-hero.jpg") 58% center / cover no-repeat;
+      }
+
+      .section-heading {
+        display: block;
+      }
+
+      .section-heading p {
+        margin-top: 10px;
+      }
+
+      .games,
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      .game-card {
+        min-height: 290px;
+      }
+
+      .features {
+        gap: 20px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Ana menü">
+      <a class="brand" href="#top" aria-label="Hot Studio ana sayfa">
+        <span class="brand-mark" aria-hidden="true">H</span>
+        <span class="brand-name">Hot Studio</span>
+      </a>
+      <a class="nav-link" href="#oyunlar">Oyunlar</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-content">
+      <p class="eyebrow">Hot Studio oyun portalı</p>
+      <h1 id="hero-title">Oyuna geç.<span>Gazı kökle.</span></h1>
+      <p class="hero-copy">
+        Yarışını seç, sahaya çık. HOT DRİFT ve OSM GO seni bekliyor.
+      </p>
+      <a class="button" href="#oyunlar">
+        Oyunları keşfet <span aria-hidden="true">↓</span>
+      </a>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section id="oyunlar" aria-labelledby="games-title">
+      <div class="section-heading">
+        <h2 id="games-title">Oyununu seç</h2>
+        <p>Bir kart seç ve oyunu yeni sayfada aç. İndirme gerekmez.</p>
+      </div>
+
+      <div class="games">
+        <a
+          class="game-card drift"
+          href="https://hamudenes9-debug.github.io/Araba/HOT_DRIFT/"
+          aria-label="HOT DRİFT oyununu aç"
+        >
+          <div class="game-info">
+            <span class="game-tag">Drift yarışı</span>
+            <h3>HOT DRİFT</h3>
+            <p>Direksiyona geç, virajları al ve driftini göster.</p>
+            <span class="play">Oyunu aç <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a
+          class="game-card osm"
+          href="https://hamudenes9-debug.github.io/Osmgo/"
+          aria-label="OSM GO oyununu aç"
+        >
+          <div class="game-info">
+            <span class="game-tag">Futbol menajerliği</span>
+            <h3>OSM GO</h3>
+            <p>Takımını kur, taktiklerini belirle ve mücadeleye başla.</p>
+            <span class="play">Oyunu aç <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="features" aria-labelledby="features-title">
+      <div>
+        <span class="game-tag">Hot Studio</span>
+        <h2 id="features-title">Kurulum yok.<br>Oyun hemen başlar.</h2>
+        <p>
+          Portalı mobilde veya bilgisayarda aç, istediğin oyunu seç ve oynamaya başla.
+        </p>
+      </div>
+      <img
+        src="features_preview.png"
+        alt="Hot Studio oyunlarından bir önizleme"
+        loading="lazy"
+      >
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> Hot Studio</span>
+      <a class="nav-link" href="#top">Başa dön ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
