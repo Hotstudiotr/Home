@@ -1709,7 +1709,7 @@
   <script>
     (() => {
       const search = document.getElementById("game-search");
-      const tiles = [...document.querySelectorAll(".game-tile")];
+      let tiles = [...document.querySelectorAll(".game-tile")];
       const filters = [...document.querySelectorAll("[data-filter]")];
       const favoritesToggle = document.getElementById("favorites-filter");
       const count = document.getElementById("results-count");
@@ -1750,7 +1750,7 @@
       const dailyCategory = document.getElementById("daily-category");
       const dailyPlay = document.getElementById("daily-play");
       const dailyReroll = document.getElementById("daily-reroll");
-      const playableGames = tiles.filter(tile => !tile.dataset.categories.includes("project"));
+      let playableGames = tiles.filter(tile => !tile.dataset.categories.includes("project"));
       let currentDailyIndex = -1;
 
       function showDailyGame(index) {
@@ -1781,24 +1781,35 @@
         showDailyGame(nextIndex);
       });
 
-      for (const tile of tiles) {
-        const title = titleOf(tile);
-        const button = tile.querySelector(".favorite-button");
-        const updateButton = () => {
-          const selected = favorites.has(title);
-          button.textContent = selected ? "★" : "☆";
-          button.setAttribute("aria-pressed", String(selected));
-          button.setAttribute("aria-label", `${title} ${selected ? "favorilerden çıkar" : "favorilere ekle"}`);
-        };
-        updateButton();
-        button.addEventListener("click", () => {
-          if (favorites.has(title)) favorites.delete(title);
-          else favorites.add(title);
-          try { localStorage.setItem(storageKey, JSON.stringify([...favorites])); } catch (_) {}
+      function bindFavorites() {
+        for (const tile of tiles) {
+          const title = titleOf(tile);
+          const button = tile.querySelector(".favorite-button");
+          if (!button || button.dataset.favoriteBound) continue;
+          button.dataset.favoriteBound = "true";
+          const updateButton = () => {
+            const selected = favorites.has(title);
+            button.textContent = selected ? "★" : "☆";
+            button.setAttribute("aria-pressed", String(selected));
+            button.setAttribute("aria-label", `${title} ${selected ? "favorilerden çıkar" : "favorilere ekle"}`);
+          };
           updateButton();
-          render();
-        });
+          button.addEventListener("click", () => {
+            if (favorites.has(title)) favorites.delete(title);
+            else favorites.add(title);
+            try { localStorage.setItem(storageKey, JSON.stringify([...favorites])); } catch (_) {}
+            updateButton();
+            render();
+          });
+        }
       }
+      bindFavorites();
+      document.addEventListener("hotgames:catalog-updated", () => {
+        tiles = [...document.querySelectorAll(".game-tile")];
+        playableGames = tiles.filter(tile => !tile.dataset.categories.includes("project"));
+        bindFavorites();
+        render();
+      });
 
       filters.forEach(button => button.addEventListener("click", () => {
         activeFilter = button.dataset.filter;
@@ -1877,6 +1888,7 @@
   <script src="suggestion-form.js?v=20261211-custom-validation-v5" defer></script>
   <script type="module" src="firebase-auth.js?v=1"></script>
   <script type="module" src="profile.js?v=6"></script>
+  <script type="module" src="approved-games.js?v=1"></script>
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
 </body>
 </html>
