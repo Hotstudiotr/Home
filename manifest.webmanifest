@@ -1,0 +1,18 @@
+{
+  "id": "/Home/",
+  "name": "Hot Games — Oyun Portalı",
+  "short_name": "Hot Games",
+  "description": "Hot Games oyun portalı. Oyunları keşfet, değerlendir ve başarımlar kazan.",
+  "lang": "tr-TR",
+  "start_url": "/Home/",
+  "scope": "/Home/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#090b10",
+  "theme_color": "#090b10",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "/Home/assets/pwa-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/Home/assets/pwa-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

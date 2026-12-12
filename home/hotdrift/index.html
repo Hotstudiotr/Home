@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="application-name" content="Hot Games">
   <meta name="theme-color" content="#08131f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Hot Games">
+  <link rel="manifest" href="/Home/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/Home/assets/pwa-192.png">
   <link rel="icon" type="image/svg+xml" href="../../assets/hot-games-logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,8 +46,11 @@
       <article class="help-card"><h2>Cihaz desteği</h2><p>Masaüstü ve mobil; mobilde yatay ekran önerilir.</p></article>
       <article class="help-card"><h2>Oyun ayrı açılır</h2><p>Bu sayfa oyunu otomatik başlatmaz. Başlamak için yukarıdaki <strong>OYNA</strong> düğmesine bas.</p></article>
     </section>
+    <section data-game-reviews aria-label="Puanlar ve yorumlar"></section>
     <footer class="detail-footer"><span>Hot Games · Oyun detay sayfası</span><a href="../../#oyunlar">Tüm oyunlar</a></footer>
   </main>
   <script src="../../game-detail.js" defer></script>
+  <script type="module" src="../../game-reviews.js"></script>
+  <script src="../../pwa.js" defer></script>
 </body>
 </html>
