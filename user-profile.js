@@ -160,9 +160,16 @@ async function loadOwnProfile() {
     if (requestId !== generation) return;
     data = { ...data, ...result, games: result.suggestions.filter(row => row.status === "approved") };
     privateProfile = true;
+    if (data.role === "admin") activeTab.value = "admin";
+    else if (activeTab.value === "admin") activeTab.value = "played";
     title.childNodes[0].textContent = viewer.displayName || "Profilim";
     avatar.textContent = (viewer.displayName || "HG").slice(0, 2).toLocaleUpperCase("tr-TR");
-    badge.hidden = !["admin", "verified_creator"].includes(data.role);
+    const isAdmin = data.role === "admin";
+    badge.hidden = !isAdmin && data.role !== "verified_creator";
+    badge.classList.toggle("admin-badge", isAdmin);
+    badge.textContent = "✓";
+    badge.setAttribute("aria-label", isAdmin ? "Hot Games yöneticisi" : "Onaylı oyun yapımcısı");
+    badge.title = isAdmin ? "Yönetici" : "Onaylı oyun yapımcısı";
     uidLabel.textContent = `UID · ${uid}`;
     render();
   } catch (error) { message(error.message || "Profil yüklenemedi.", true); }
@@ -178,6 +185,9 @@ async function loadPublicProfile() {
     title.childNodes[0].textContent = result.verified ? "Onaylı oyun yapımcısı" : "Hot Games kullanıcısı";
     avatar.textContent = result.verified ? "✓" : "HG";
     badge.hidden = !result.verified;
+    badge.classList.remove("admin-badge");
+    badge.setAttribute("aria-label", "Onaylı oyun yapımcısı");
+    badge.title = "Onaylı oyun yapımcısı";
     uidLabel.textContent = `UID · ${uid}`;
     render();
   } catch (error) { message(error.message || "Profil yüklenemedi.", true); }
