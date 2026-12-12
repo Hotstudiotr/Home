@@ -77,7 +77,7 @@ Deno.serve(async request => {
     try { uid = await verifyToken(bearer); }
     catch { return respond(401, { error: "Google oturumunun süresi dolmuş. Yeniden giriş yap." }); }
   }
-  if (["profile", "record-play", "set-creator"].includes(action) && !uid) return respond(401, { error: "Bu işlem için Google hesabıyla giriş yap." });
+  if (["profile", "record-play", "set-creator", "review-game"].includes(action) && !uid) return respond(401, { error: "Bu işlem için Google hesabıyla giriş yap." });
   try {
     if (action === "profile") {
       const uidFilter = `eq.${uid}`;
@@ -88,13 +88,19 @@ Deno.serve(async request => {
       if (suggestions.error || plays.error || roles.error) return respond(500, { error: "Profil bilgileri şu anda yüklenemedi." });
       const role = roles.data?.[0]?.role || null;
       let verifiedCreators: unknown[] = [];
+      let adminSuggestions: unknown[] = [];
       if (role === "admin") {
-        const params = new URLSearchParams({ select: "firebase_uid,created_at", role: "eq.verified_creator", order: "created_at.desc", limit: "100" });
-        const creators = await selectRows(serviceKey, "user_roles", params);
-        if (creators.error) return respond(500, { error: "Yapımcı listesi yüklenemedi." });
+        const creatorParams = new URLSearchParams({ select: "firebase_uid,created_at", role: "eq.verified_creator", order: "created_at.desc", limit: "100" });
+        const queueParams = new URLSearchParams({ select: "id,firebase_uid,game_name,game_url,description,status,created_at", order: "created_at.desc", limit: "100" });
+        const [creators, queue] = await Promise.all([
+          selectRows(serviceKey, "user_roles", creatorParams),
+          selectRows(serviceKey, "game_suggestions", queueParams)
+        ]);
+        if (creators.error || queue.error) return respond(500, { error: "Yönetim listeleri yüklenemedi." });
         verifiedCreators = creators.data || [];
+        adminSuggestions = queue.data || [];
       }
-      return respond(200, { suggestions: suggestions.data, plays: plays.data, role, verifiedCreators });
+      return respond(200, { suggestions: suggestions.data, plays: plays.data, role, verifiedCreators, adminSuggestions });
     }
     if (action === "public-profile") {
       const targetUid = typeof body.targetUid === "string" ? body.targetUid.trim() : "";
@@ -104,6 +110,22 @@ Deno.serve(async request => {
       const [roles, games] = await Promise.all([selectRows(serviceKey, "user_roles", roleParams), selectRows(serviceKey, "game_suggestions", gamesParams)]);
       if (roles.error || games.error) return respond(500, { error: "Profil bilgileri yüklenemedi." });
       return respond(200, { uid: targetUid, verified: ["admin", "verified_creator"].includes(roles.data?.[0]?.role), games: games.data });
+    }
+    if (action === "review-game") {
+      const actorParams = new URLSearchParams({ select: "role", firebase_uid: `eq.${uid}`, limit: "1" });
+      const actor = await selectRows(serviceKey, "user_roles", actorParams);
+      if (actor.error || actor.data?.[0]?.role !== "admin") return respond(403, { error: "Bu işlem yalnızca yöneticilere açık." });
+      const id = Number(body.suggestionId);
+      const decision = body.decision;
+      if (!Number.isSafeInteger(id) || id < 1 || !["approve", "reject", "delete"].includes(String(decision))) return respond(400, { error: "Oyun talebi veya işlem seçimi geçersiz." });
+      const params = new URLSearchParams({ id: `eq.${id}` });
+      if (decision !== "delete") params.set("status", "eq.pending");
+      const result = decision === "delete"
+        ? await restWrite(serviceKey, "game_suggestions", "DELETE", params, undefined, "return=representation")
+        : await restWrite(serviceKey, "game_suggestions", "PATCH", params, { status: decision === "approve" ? "approved" : "rejected" }, "return=representation");
+      if (!result.ok) return respond(500, { error: "Oyun talebi güncellenemedi." });
+      if (!Array.isArray(result.data) || result.data.length === 0) return respond(409, { error: "Talep bulunamadı veya daha önce incelenmiş." });
+      return respond(200, { ok: true, deleted: decision === "delete" });
     }
     if (action === "set-creator") {
       const actorParams = new URLSearchParams({ select: "role", firebase_uid: `eq.${uid}`, limit: "1" });
