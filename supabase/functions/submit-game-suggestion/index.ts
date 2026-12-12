@@ -77,6 +77,28 @@ Deno.serve(async request => {
       }
       return respond(200, { suggestions: suggestions.data, plays: plays.data, role, verifiedCreators });
     }
+    if (action === "public-profile") {
+      const targetUid = typeof body.targetUid === "string" ? body.targetUid.trim() : "";
+      if (!targetUid || targetUid.length > 128) return respond(400, { error: "Profil UID’si geçersiz." });
+      const [targetRole, publicGames] = await Promise.all([
+        db.from("user_roles").select("role").eq("firebase_uid", targetUid).maybeSingle(),
+        db.from("game_suggestions").select("id, game_name, game_url, description, created_at")
+          .eq("firebase_uid", targetUid).eq("status", "approved").order("created_at", { ascending: false }).limit(50)
+      ]);
+      if (targetRole.error || publicGames.error) return respond(500, { error: "Profil bilgileri yüklenemedi." });
+      return respond(200, { uid: targetUid, verified: ["admin", "verified_creator"].includes(targetRole.data?.role), games: publicGames.data });
+    }
+    if (action === "public-profile") {
+      const targetUid = typeof body.targetUid === "string" ? body.targetUid.trim() : "";
+      if (!targetUid || targetUid.length > 128) return respond(400, { error: "Profil UID’si geçersiz." });
+      const [targetRole, publicGames] = await Promise.all([
+        db.from("user_roles").select("role").eq("firebase_uid", targetUid).maybeSingle(),
+        db.from("game_suggestions").select("id, game_name, game_url, description, created_at")
+          .eq("firebase_uid", targetUid).eq("status", "approved").order("created_at", { ascending: false }).limit(50)
+      ]);
+      if (targetRole.error || publicGames.error) return respond(500, { error: "Profil bilgileri yüklenemedi." });
+      return respond(200, { uid: targetUid, verified: ["admin", "verified_creator"].includes(targetRole.data?.role), games: publicGames.data });
+    }
     if (action === "set-creator") {
       const actor = await db.from("user_roles").select("role").eq("firebase_uid", uid!).maybeSingle();
       if (actor.error || actor.data?.role !== "admin") return respond(403, { error: "Bu işlem yalnızca yöneticilere açık." });
