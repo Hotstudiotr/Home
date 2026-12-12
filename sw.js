@@ -7,7 +7,7 @@ const SHELL = [
   "/Home/game-detail.css", "/Home/game-detail.js", "/Home/firebase-auth.js", "/Home/profile.js", "/Home/user-profile.js",
   "/Home/suggestion-form.js", "/Home/approved-games.js", "/Home/game-reviews.js", "/Home/achievements.js", "/Home/catalog-ratings.js",
   "/Home/weekly-leaderboard.js", "/Home/review-moderation.js", "/Home/pwa.js",
-  "/Home/home/hotdrift/", "/Home/home/kanatli-esek/", "/Home/home/osmgo/", "/Home/home/tel-orgu-mahalle/"
+  "/Home/home/hotdrift/", "/Home/home/kanatli-esek/", "/Home/home/kanatli-esek/game.html", "/Home/home/kanatli-esek/vendor/three.min.js", "/Home/home/osmgo/", "/Home/home/tel-orgu-mahalle/"
 ];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
