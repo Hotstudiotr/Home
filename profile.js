@@ -68,6 +68,23 @@ async function setCreator(targetUid, verified, statusNode) {
   }
 }
 
+async function reviewGame(suggestionId, decision, statusNode) {
+  if (decision === "delete" && !window.confirm("Bu oyun talebini kalıcı olarak silmek istiyor musun?")) return;
+  statusNode.textContent = "Kaydediliyor…";
+  try {
+    const token = await getIdToken(user);
+    const response = await fetch(ENDPOINT, {
+      method: "POST",
+      headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "review-game", suggestionId, decision })
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "Oyun talebi güncellenemedi.");
+    statusNode.textContent = "Talep güncellendi.";
+    await requestProfile();
+  } catch (error) { statusNode.textContent = error.message || "Oyun talebi güncellenemedi."; }
+}
+
 function renderAdmin() {
   panel.replaceChildren();
   const note = document.createElement("p");
@@ -92,7 +109,7 @@ function renderAdmin() {
   form.addEventListener("submit", event => {
     event.preventDefault();
     const targetUid = input.value.trim();
-    if (!targetUid) return;
+    if (!targetUid || !window.confirm(`Bu UID için onaylı yapımcı rozeti verilsin mi?\n\n${targetUid}`)) return;
     setCreator(targetUid, true, status);
   });
   panel.append(note, form, status);
@@ -124,6 +141,59 @@ function renderAdmin() {
     list.append(row);
   }
   panel.append(list);
+
+  const queueTitle = document.createElement("h3");
+  queueTitle.className = "admin-section-title";
+  const adminQueue = profileData.adminSuggestions || [];
+  const pendingCount = adminQueue.filter(row => row.status === "pending").length;
+  queueTitle.textContent = `Oyun talepleri (${pendingCount} bekliyor)`;
+  panel.append(queueTitle);
+  const queueStatus = document.createElement("p");
+  queueStatus.className = "profile-message";
+  queueStatus.setAttribute("role", "status");
+  panel.append(queueStatus);
+  const queue = document.createElement("div");
+  queue.className = "profile-list";
+  const suggestions = profileData.adminSuggestions || [];
+  if (!suggestions.length) {
+    const empty = document.createElement("p");
+    empty.className = "profile-message";
+    empty.textContent = "Henüz oyun talebi yok.";
+    queue.append(empty);
+  }
+  for (const suggestion of suggestions) {
+    const row = document.createElement("article");
+    row.className = "profile-item review-item";
+    const link = document.createElement("a");
+    link.className = "profile-item-title";
+    link.href = suggestion.game_url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = suggestion.game_name;
+    const details = document.createElement("span");
+    details.className = "profile-item-meta";
+    const statusLabel = { pending: "İnceleniyor", approved: "Onaylandı", rejected: "Reddedildi" }[suggestion.status] || "Durum bilinmiyor";
+    details.textContent = `${statusLabel} · Gönderen UID: ${suggestion.firebase_uid} · ${localTime(suggestion.created_at)}`;
+    const description = document.createElement("p");
+    description.className = "profile-item-description";
+    description.textContent = suggestion.description;
+    const actions = document.createElement("div");
+    actions.className = "review-actions";
+    const decisions = suggestion.status === "pending"
+      ? [["Onayla", "approve"], ["Reddet", "reject"], ["Sil", "delete"]]
+      : [["Sil", "delete"]];
+    for (const [label, decision] of decisions) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = `review-action review-${decision}`;
+      button.textContent = label;
+      button.addEventListener("click", () => reviewGame(suggestion.id, decision, queueStatus));
+      actions.append(button);
+    }
+    row.append(link, details, description, actions);
+    queue.append(row);
+  }
+  panel.append(queue);
 }
 
 function renderTab() {
