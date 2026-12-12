@@ -170,9 +170,15 @@ async function requestProfile() {
     const result = await response.json();
     if (!response.ok) throw new Error(result.error || "Profil bilgileri alınamadı.");
     profileData = result;
-    adminTab.hidden = profileData.role !== "admin";
-    verifiedBadge.hidden = !["admin", "verified_creator"].includes(profileData.role);
-    verifiedBadge.title = profileData.role === "admin" ? "Yönetici" : "Onaylı oyun yapımcısı";
+    const isAdmin = profileData.role === "admin";
+    adminTab.hidden = !isAdmin;
+    verifiedBadge.hidden = !isAdmin && profileData.role !== "verified_creator";
+    verifiedBadge.classList.toggle("admin-badge", isAdmin);
+    verifiedBadge.textContent = "✓";
+    verifiedBadge.title = isAdmin ? "Yönetici" : "Onaylı oyun yapımcısı";
+    verifiedBadge.setAttribute("aria-label", isAdmin ? "Hot Games yöneticisi" : "Onaylı oyun yapımcısı");
+    if (isAdmin) selectedTab = "admin";
+    else if (selectedTab === "admin") selectedTab = "played";
     renderTab();
   } catch (error) {
     setMessage(error.message || "Profil bilgileri yüklenemedi. Tekrar dene.");
@@ -191,8 +197,12 @@ onAuthStateChanged(auth, currentUser => {
   user = currentUser;
   tokenPromise = currentUser ? getIdToken(currentUser).catch(() => null) : Promise.resolve(null);
   if (!currentUser && dialog.open) dialog.close();
-  if (!currentUser) { adminTab.hidden = true; verifiedBadge.hidden = true; }
-  else requestProfile();
+  if (!currentUser) {
+    adminTab.hidden = true;
+    verifiedBadge.hidden = true;
+    verifiedBadge.classList.remove("admin-badge");
+    verifiedBadge.setAttribute("aria-label", "Onaylı oyun yapımcısı");
+  } else requestProfile();
 });
 
 function slugify(value) {
