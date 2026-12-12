@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="application-name" content="Hot Games">
   <meta name="theme-color" content="#090b10">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Hot Games">
+  <link rel="manifest" href="/Home/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/Home/assets/pwa-192.png">
   <link rel="icon" type="image/svg+xml" href="assets/hot-games-logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1885,6 +1890,12 @@
     </div>
   </dialog>
 
+  <section data-achievements aria-label="Kullanıcı başarımları" style="width:min(1100px,calc(100% - 32px));margin:32px auto"></section>
+  <section data-review-moderation aria-label="Yorum moderasyonu"></section>
+  <script type="module" src="review-moderation.js?v=1"></script>
+  <script src="pwa.js" defer></script>
+  <script src="achievements.js?v=1" defer></script>
+  <script src="catalog-ratings.js?v=1" defer></script>
   <script src="suggestion-form.js?v=20261211-custom-validation-v5" defer></script>
   <script type="module" src="firebase-auth.js?v=1"></script>
   <script type="module" src="profile.js?v=6"></script>
