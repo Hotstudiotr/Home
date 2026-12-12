@@ -7,9 +7,11 @@ const ENDPOINT = `${SUPABASE_URL}/functions/v1/submit-game-suggestion`;
 const dialog = document.getElementById("profile-dialog");
 const panel = document.getElementById("profile-panel");
 const tabs = [...document.querySelectorAll("[data-profile-tab]")];
+const adminTab = document.getElementById("tab-admin");
+const verifiedBadge = document.getElementById("user-verified-badge");
 let user = null;
 let tokenPromise = Promise.resolve(null);
-let profileData = { suggestions: [], plays: [] };
+let profileData = { suggestions: [], plays: [], role: null, verifiedCreators: [] };
 let selectedTab = "played";
 
 function setMessage(message) {
@@ -48,19 +50,97 @@ function makeItem({ title, url, meta, description }) {
   return article;
 }
 
-function renderTab() {
-  tabs.forEach(tab => tab.setAttribute("aria-selected", String(tab.dataset.profileTab === selectedTab)));
+async function setCreator(targetUid, verified, statusNode) {
+  if (!user) return;
+  statusNode.textContent = "Kaydediliyor…";
+  try {
+    const token = await getIdToken(user);
+    const response = await fetch(ENDPOINT, {
+      method: "POST",
+      headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "set-creator", targetUid, verified })
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "İşlem tamamlanamadı.");
+    await requestProfile();
+  } catch (error) {
+    statusNode.textContent = error.message || "İşlem tamamlanamadı.";
+  }
+}
+
+function renderAdmin() {
+  panel.replaceChildren();
+  const note = document.createElement("p");
+  note.className = "creator-admin-note";
+  note.textContent = "Firebase UID’sini girerek güvenilir oyun yapımcısı rozeti ver veya mevcut rozeti kaldır.";
+  const form = document.createElement("form");
+  form.className = "creator-admin-form";
+  const input = document.createElement("input");
+  input.type = "text";
+  input.required = true;
+  input.maxLength = 128;
+  input.autocomplete = "off";
+  input.placeholder = "Kullanıcının Firebase UID’si";
+  input.setAttribute("aria-label", "Yapımcı rozetini verilecek Firebase UID");
+  const addButton = document.createElement("button");
+  addButton.type = "submit";
+  addButton.textContent = "Mavi tik ver";
+  form.append(input, addButton);
+  const status = document.createElement("p");
+  status.className = "profile-message";
+  status.setAttribute("role", "status");
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const targetUid = input.value.trim();
+    if (!targetUid) return;
+    setCreator(targetUid, true, status);
+  });
+  panel.append(note, form, status);
+
   const list = document.createElement("div");
   list.className = "profile-list";
+  if (!profileData.verifiedCreators.length) {
+    const empty = document.createElement("p");
+    empty.className = "profile-message";
+    empty.textContent = "Henüz doğrulanmış yapımcı yok.";
+    list.append(empty);
+  }
+  for (const creator of profileData.verifiedCreators) {
+    const row = document.createElement("article");
+    row.className = "profile-item creator-row";
+    const uid = document.createElement("span");
+    uid.className = "creator-uid";
+    uid.textContent = creator.firebase_uid;
+    const badge = document.createElement("span");
+    badge.className = "verified-badge";
+    badge.textContent = "✓";
+    badge.setAttribute("aria-label", "Onaylı oyun yapımcısı");
+    const revoke = document.createElement("button");
+    revoke.type = "button";
+    revoke.className = "creator-revoke";
+    revoke.textContent = "Rozeti kaldır";
+    revoke.addEventListener("click", () => setCreator(creator.firebase_uid, false, status));
+    row.append(uid, badge, revoke);
+    list.append(row);
+  }
+  panel.append(list);
+}
 
+function renderTab() {
+  tabs.forEach(tab => tab.setAttribute("aria-selected", String(tab.dataset.profileTab === selectedTab)));
+  if (selectedTab === "admin") {
+    if (profileData.role !== "admin") {
+      selectedTab = "played";
+      return renderTab();
+    }
+    return renderAdmin();
+  }
+  const list = document.createElement("div");
+  list.className = "profile-list";
   if (selectedTab === "played") {
     if (!profileData.plays.length) return setMessage("Henüz oyun geçmişin yok. Bir oyuna girince burada görünür.");
     for (const play of profileData.plays) {
-      list.append(makeItem({
-        title: play.game_name,
-        url: play.game_url,
-        meta: `Son giriş · ${localTime(play.played_at)}`
-      }));
+      list.append(makeItem({ title: play.game_name, url: play.game_url, meta: `Son giriş · ${localTime(play.played_at)}` }));
     }
   } else {
     if (!profileData.suggestions.length) return setMessage("Bu hesapla henüz bir oyun talebi göndermedin. Giriş yaptıktan sonra gönderdiğin talepler burada görünür.");
@@ -78,25 +158,21 @@ function renderTab() {
 }
 
 async function requestProfile() {
-  if (!user) {
-    setMessage("Profilini görmek için Google hesabıyla giriş yap.");
-    return;
-  }
+  if (!user) return setMessage("Profilini görmek için Google hesabıyla giriş yap.");
   setMessage("Profilin yükleniyor…");
   try {
     const token = await getIdToken(user);
     const response = await fetch(ENDPOINT, {
       method: "POST",
-      headers: {
-        apikey: SUPABASE_KEY,
-        Authorization: `Bearer ${token}`,
-        "Content-Type": "application/json"
-      },
+      headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
       body: JSON.stringify({ action: "profile" })
     });
     const result = await response.json();
     if (!response.ok) throw new Error(result.error || "Profil bilgileri alınamadı.");
     profileData = result;
+    adminTab.hidden = profileData.role !== "admin";
+    verifiedBadge.hidden = !["admin", "verified_creator"].includes(profileData.role);
+    verifiedBadge.title = profileData.role === "admin" ? "Yönetici" : "Onaylı oyun yapımcısı";
     renderTab();
   } catch (error) {
     setMessage(error.message || "Profil bilgileri yüklenemedi. Tekrar dene.");
@@ -109,18 +185,14 @@ document.getElementById("profile-open").addEventListener("click", () => {
   requestProfile();
 });
 document.getElementById("profile-close").addEventListener("click", () => dialog.close());
-dialog.addEventListener("click", event => {
-  if (event.target === dialog) dialog.close();
-});
-tabs.forEach(tab => tab.addEventListener("click", () => {
-  selectedTab = tab.dataset.profileTab;
-  renderTab();
-}));
+dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
+tabs.forEach(tab => tab.addEventListener("click", () => { selectedTab = tab.dataset.profileTab; renderTab(); }));
 
 onAuthStateChanged(auth, currentUser => {
   user = currentUser;
   tokenPromise = currentUser ? getIdToken(currentUser).catch(() => null) : Promise.resolve(null);
   if (!currentUser && dialog.open) dialog.close();
+  if (!currentUser) { adminTab.hidden = true; verifiedBadge.hidden = true; }
 });
 
 function slugify(value) {
@@ -140,11 +212,7 @@ document.addEventListener("click", event => {
     if (!token) return;
     return fetch(ENDPOINT, {
       method: "POST",
-      headers: {
-        apikey: SUPABASE_KEY,
-        Authorization: `Bearer ${token}`,
-        "Content-Type": "application/json"
-      },
+      headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
       body: JSON.stringify({ action: "record-play", gameSlug: slug, gameName: title, gameUrl: url }),
       keepalive: true
     });
