@@ -67,4 +67,5 @@ async function loadApprovedGames() {
   }
 }
 
+window.hotGamesLoadApprovedGames = loadApprovedGames;
 loadApprovedGames();

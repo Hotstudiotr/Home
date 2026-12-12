@@ -172,12 +172,19 @@ Deno.serve(async request => {
     let parsed: URL;
     try { parsed = new URL(gameUrl); if (parsed.protocol !== "https:" || parsed.username || parsed.password || gameUrl.length > 2048) throw new Error(); }
     catch { return respond(400, { error: "Oyun bağlantısı geçerli bir HTTPS adresi olmalı." }); }
+    let autoPublish = false;
+    if (uid) {
+      const roleParams = new URLSearchParams({ select: "role", firebase_uid: `eq.${uid}`, limit: "1" });
+      const role = await selectRows(serviceKey, "user_roles", roleParams);
+      if (role.error) return respond(500, { error: "Üyelik bilgisi doğrulanamadı." });
+      autoPublish = role.data?.[0]?.role === "verified_creator";
+    }
     let rpcResponse: Response;
     try {
-      rpcResponse = await fetch(`${SUPABASE_URL}/rest/v1/rpc/submit_game_suggestion`, { method: "POST", headers: dbHeaders(serviceKey), body: JSON.stringify({ p_firebase_uid: uid, p_client_hash: await hashIp(ip.trim(), serviceKey), p_game_name: name, p_game_url: parsed.href, p_description: description, p_honeypot: honeypot, p_started_at: startedAt }) });
+      rpcResponse = await fetch(`${SUPABASE_URL}/rest/v1/rpc/submit_game_suggestion`, { method: "POST", headers: dbHeaders(serviceKey), body: JSON.stringify({ p_firebase_uid: uid, p_client_hash: await hashIp(ip.trim(), serviceKey), p_game_name: name, p_game_url: parsed.href, p_description: description, p_honeypot: honeypot, p_started_at: startedAt, p_auto_publish: autoPublish }) });
     } catch { return respond(500, { error: "Öneri servisine bağlanılamadı." }); }
     if (!rpcResponse.ok) return respond(400, { error: "Form bilgilerini kontrol edip tekrar deneyin." });
     if (await rpcResponse.json() !== true) return respond(429, { error: "Günlük öneri sınırına ulaşıldı." });
-    return respond(200, { message: "Önerin alındı. Yayına eklenmeden önce incelenecek." });
+    return respond(200, { published: autoPublish, message: autoPublish ? "Oyunun yayınlandı!" : "Önerin alındı. Yayına eklenmeden önce incelenecek." });
   } catch { return respond(500, { error: "İşlem tamamlanamadı. Lütfen tekrar deneyin." }); }
 });
