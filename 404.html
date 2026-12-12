@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b10">
+  <title>Hot Games — Profil</title>
+  <link rel="icon" type="image/svg+xml" href="/Home/assets/hot-games-logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitcount+Grid+Double:wght@100..900&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#090b10;--surface:#11151e;--surface2:#171d29;--text:#f5f7fb;--muted:#a0a8b8;--cyan:#43d9e8;--border:rgba(255,255,255,.12);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}body{min-width:320px;min-height:100vh;margin:0;color:var(--text);background:radial-gradient(ellipse at 80% 0%,rgba(67,217,232,.09),transparent 36rem),var(--bg);line-height:1.55}
+    .top{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc((100% - 1060px)/2));border-bottom:1px solid var(--border);background:rgba(9,11,16,.86);backdrop-filter:blur(14px)}
+    .brand{color:#fff;font-family:"Bitcount Grid Double",monospace;font-size:27px;line-height:1;text-decoration:none}.home-link{color:#d5dbe5;font-size:14px;font-weight:700;text-decoration:none}.home-link:hover{color:var(--cyan)}
+    .auth-area{position:relative}.auth-button{min-height:40px;padding:0 14px;border:1px solid var(--border);border-radius:11px;color:var(--text);background:var(--surface2);font:inherit;font-size:13px;font-weight:750;cursor:pointer}.auth-button:hover{border-color:var(--cyan)}.google-mark{margin-right:8px;color:#4285f4;font-weight:900}.user-session{display:flex;align-items:center;gap:9px}.user-session[hidden],.auth-button[hidden],.auth-status[hidden],.user-avatar[hidden]{display:none}.user-avatar{width:32px;height:32px;border-radius:50%;object-fit:cover}.user-name{max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:700}.auth-status{position:absolute;z-index:3;right:0;top:calc(100% + 7px);width:max-content;max-width:85vw;margin:0;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--surface);font-size:12px}
+    .wrap{width:min(920px,calc(100% - 32px));margin:38px auto 70px}.crumb{margin:0 0 17px;color:var(--muted);font-size:13px}.crumb a{color:var(--muted);text-decoration:none}.profile-card{overflow:hidden;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,rgba(23,29,41,.97),rgba(13,16,23,.98));box-shadow:0 18px 55px rgba(0,0,0,.24)}
+    .profile-head{display:flex;align-items:center;gap:17px;padding:28px;border-bottom:1px solid var(--border)}.profile-avatar{width:68px;height:68px;display:grid;flex:0 0 auto;place-items:center;border:1px solid rgba(67,217,232,.3);border-radius:18px;color:#a9eaf0;background:linear-gradient(145deg,#183246,#202333);font-size:27px;font-weight:900}.profile-head h1{display:flex;align-items:center;gap:9px;margin:0;font-size:clamp(24px,5vw,34px);letter-spacing:-.04em}.profile-head p{margin:4px 0 0;color:var(--muted);font-size:13px;overflow-wrap:anywhere}.verified{display:inline-grid;width:22px;height:22px;place-items:center;border-radius:50%;color:white;background:#1688ff;box-shadow:0 0 0 3px rgba(22,136,255,.15);font-size:14px;font-weight:900}.verified[hidden]{display:none}
+    .tabs{display:flex;gap:8px;overflow-x:auto;padding:16px 24px 0}.tab{flex:0 0 auto;min-height:39px;padding:0 14px;border:1px solid var(--border);border-radius:10px;color:var(--muted);background:transparent;font:inherit;font-size:13px;font-weight:750;cursor:pointer}.tab[aria-selected=true]{border-color:rgba(67,217,232,.55);color:var(--text);background:rgba(67,217,232,.12)}.tab[hidden]{display:none}
+    .panel{min-height:230px;padding:20px 24px 27px}.message{margin:0;padding:28px 12px;color:var(--muted);text-align:center}.list{display:grid;gap:11px}.item{display:grid;gap:5px;padding:14px;border:1px solid var(--border);border-radius:13px;background:rgba(255,255,255,.035)}.item a{color:var(--text);font-size:15px;font-weight:800;text-decoration:none}.item a:hover{color:var(--cyan)}.meta{color:var(--muted);font-size:12px}.description{margin:2px 0 0;color:#d4d9e1;font-size:13px;white-space:pre-wrap}
+    .admin-form{display:flex;gap:9px;margin:0 0 15px}.admin-form input{flex:1;min-width:0;min-height:42px;padding:0 12px;border:1px solid var(--border);border-radius:10px;color:var(--text);background:var(--surface);font:inherit}.admin-form button,.revoke{min-height:40px;padding:0 13px;border:1px solid rgba(22,136,255,.55);border-radius:10px;color:#eaf5ff;background:rgba(22,136,255,.18);font:inherit;font-size:12px;font-weight:800;cursor:pointer}.creator{display:flex;align-items:center;justify-content:space-between;gap:10px}.uid{overflow-wrap:anywhere;font:12px ui-monospace,monospace}.admin-note{margin:0 0 12px;color:var(--muted);font-size:12px}.error{color:#ffaba5}
+    @media(max-width:600px){.top{padding-inline:14px}.brand{font-size:22px}.wrap{margin-top:22px}.profile-head{padding:20px}.profile-avatar{width:55px;height:55px}.tabs{padding-inline:14px}.panel{padding:16px 14px 20px}.admin-form{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/Home/" aria-label="Hot Games ana sayfa">HOT GAMES</a>
+    <a class="home-link" href="/Home/">← Home</a>
+    <div class="auth-area">
+      <button class="auth-button" id="google-sign-in" type="button"><span class="google-mark" aria-hidden="true">G</span>Google ile giriş</button>
+      <div class="user-session" id="user-session" hidden><img class="user-avatar" id="user-avatar" alt="" hidden><span class="user-name" id="user-name"></span><button class="auth-button" id="google-sign-out" type="button">Çıkış</button></div>
+      <p class="auth-status" id="auth-status" role="status" aria-live="polite" hidden></p>
+    </div>
+  </header>
+  <main class="wrap">
+    <p class="crumb"><a href="/Home/">Hot Games</a> / Kullanıcı profili</p>
+    <section class="profile-card" aria-labelledby="profile-title">
+      <div class="profile-head">
+        <div class="profile-avatar" id="profile-avatar" aria-hidden="true">HG</div>
+        <div><h1 id="profile-title">Profil yükleniyor… <span class="verified" id="profile-verified" aria-label="Onaylı oyun yapımcısı" hidden>✓</span></h1><p id="profile-uid"></p></div>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Profil sekmeleri">
+        <button class="tab" type="button" role="tab" aria-selected="true" data-tab="played">Son oynadıklarım</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="suggestions">Oyun taleplerim</button>
+        <button class="tab" type="button" role="tab" data-tab="creator-games" aria-selected="false" hidden>Onaylanan oyunlar</button>
+        <button class="tab" type="button" role="tab" data-tab="admin" aria-selected="false" hidden>Yapımcı yönetimi</button>
+      </div>
+      <div class="panel" id="profile-panel" role="tabpanel" aria-live="polite"><p class="message">Profil yükleniyor…</p></div>
+    </section>
+  </main>
+  <script type="module" src="/Home/user-profile.js?v=1"></script>
+  <script type="module" src="/Home/firebase-auth.js?v=1"></script>
+</body>
+</html>

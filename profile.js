@@ -180,9 +180,8 @@ async function requestProfile() {
 }
 
 document.getElementById("profile-open").addEventListener("click", () => {
-  selectedTab = "played";
-  if (!dialog.open) dialog.showModal();
-  requestProfile();
+  if (!user) return;
+  window.location.assign(`/Home/user/${encodeURIComponent(user.uid)}`);
 });
 document.getElementById("profile-close").addEventListener("click", () => dialog.close());
 dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
@@ -193,6 +192,7 @@ onAuthStateChanged(auth, currentUser => {
   tokenPromise = currentUser ? getIdToken(currentUser).catch(() => null) : Promise.resolve(null);
   if (!currentUser && dialog.open) dialog.close();
   if (!currentUser) { adminTab.hidden = true; verifiedBadge.hidden = true; }
+  else requestProfile();
 });
 
 function slugify(value) {
