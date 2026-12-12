@@ -1,4 +1,4 @@
-const CACHE = "hot-games-shell-v2";
+const CACHE = "hot-games-shell-v3";
 const SHELL = [
   "/Home/", "/Home/index.html", "/Home/404.html", "/Home/offline.html",
   "/Home/manifest.webmanifest", "/Home/assets/hot-games-logo.svg", "/Home/assets/pwa-192.png", "/Home/assets/pwa-512.png",
@@ -7,7 +7,7 @@ const SHELL = [
   "/Home/game-detail.css", "/Home/game-detail.js", "/Home/firebase-auth.js", "/Home/profile.js", "/Home/user-profile.js",
   "/Home/suggestion-form.js", "/Home/approved-games.js", "/Home/game-reviews.js", "/Home/achievements.js", "/Home/catalog-ratings.js",
   "/Home/weekly-leaderboard.js", "/Home/review-moderation.js", "/Home/pwa.js",
-  "/Home/home/hotdrift/", "/Home/home/kanatli-esek/", "/Home/home/kanatli-esek/game.html", "/Home/home/kanatli-esek/vendor/three.min.js", "/Home/home/osmgo/", "/Home/home/tel-orgu-mahalle/"
+  "/Home/home/hotdrift/", "/Home/home/kanatli-esek/", "/Home/home/kanatli-esek/game.html", "/Home/assets/vendor/three-r128.min.js", "/Home/home/pong/", "/Home/home/pong/game.html", "/Home/home/osmgo/", "/Home/home/tel-orgu-mahalle/"
 ];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));

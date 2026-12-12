@@ -19,7 +19,7 @@
       if (!data.leaderboard?.length) { const empty = document.createElement("p"); empty.className = "weekly-board-empty"; empty.textContent = "Bu hafta henüz puan yok. İlk değerlendirmeyi sen yap!"; list.append(empty); return; }
       data.leaderboard.forEach((game, index) => {
         const card = document.createElement("a"); card.className = "weekly-board-item";
-        const slugToPath = { hotdrift: "home/hotdrift/", osmgo: "home/osmgo/", "tel-orgu-mahalle": "home/tel-orgu-mahalle/", "kanatli-esek": "home/kanatli-esek/" };
+        const slugToPath = { hotdrift: "home/hotdrift/", osmgo: "home/osmgo/", pong: "home/pong/", "tel-orgu-mahalle": "home/tel-orgu-mahalle/", "kanatli-esek": "home/kanatli-esek/" };
         card.href = slugToPath[game.slug] || `#oyunlar`;
         const rank = document.createElement("span"); rank.className = "weekly-board-rank"; rank.textContent = `#${index + 1}`;
         const copy = document.createElement("span"); copy.className = "weekly-board-copy";

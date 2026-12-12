@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="application-name" content="Hot Games">
+  <meta name="theme-color" content="#1a2440">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Hot Games">
+  <link rel="manifest" href="/Home/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/Home/assets/pwa-192.png">
+  <link rel="icon" type="image/svg+xml" href="../../assets/hot-games-logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitcount+Grid+Double:wght@100..900&display=swap" rel="stylesheet">
+  <title>3D PING PONG — Hot Games</title>
+  <meta name="description" content="Üç boyutlu ping pong maçında yapay zekâ rakibine karşı oyna. Raketini fareyle veya dokunmatik ekranla hareket ettir.">
+  <link rel="stylesheet" href="../../game-detail.css">
+</head>
+<body data-game-slug="pong">
+  <header class="detail-nav">
+    <a class="detail-brand" href="../../" aria-label="Hot Games ana sayfa">HOT GAMES</a>
+    <div class="detail-nav-actions">
+      <a class="icon-link" href="../../#oyunlar" aria-label="Oyunlara dön"><img src="../../assets/icons/arrow-left.png" alt=""></a>
+      <a class="icon-link" href="../../" aria-label="Ana sayfa"><img src="../../assets/icons/home.png" alt=""></a>
+      <button class="icon-link" type="button" data-fullscreen aria-label="Detay alanını tam ekran yap"><img src="../../assets/icons/fullscreen.png" alt=""></button>
+    </div>
+  </header>
+  <main class="detail-wrap">
+    <p class="breadcrumb"><a href="../../">Hot Games</a> / Oyunlar / 3D PING PONG</p>
+    <section class="detail-hero" id="detail-hero" style="--glow:rgba(46,139,255,.25);--art-bg:radial-gradient(circle at 72% 24%,rgba(46,139,255,.35),transparent 54%),linear-gradient(145deg,#162a4b,#11151b)">
+      <div class="detail-copy">
+        <p class="detail-kicker">3D · Spor · Arcade</p>
+        <h1>3D PING PONG</h1>
+        <p class="detail-description">Üç boyutlu masa tenisi maçında yapay zekâ rakibine karşı oyna. Raketini fareyle veya dokunmatik ekranla hareket ettir.</p>
+        <div class="detail-tags"><span>3D</span><span>Masa tenisi</span><span>Tek oyunculu</span></div>
+        <div class="view-counter" aria-label="Toplam ziyaret sayısı"><span aria-hidden="true">◉</span><span>Toplam ziyaret</span><strong data-view-count aria-live="polite">Yükleniyor…</strong></div>
+        <div class="detail-actions"><a class="play-button" href="game.html" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▶</span> OYNA</a><a class="back-link" href="../../#oyunlar">Portala dön</a></div>
+      </div>
+      <div class="detail-art" style="--art-bg:radial-gradient(circle at 72% 24%,rgba(46,139,255,.35),transparent 54%),linear-gradient(145deg,#162a4b,#11151b)"><span class="emoji-art" aria-hidden="true">🏓</span></div>
+    </section>
+    <section class="detail-help" aria-label="Oyun bilgileri">
+      <article class="help-card"><h2>Nasıl oynanır?</h2><p>Servis başlatmak için tıkla veya Space tuşuna bas. Raketini fareyle ya da dokunmatik ekranda sürükleyerek hareket ettir.</p></article>
+      <article class="help-card"><h2>Hedef</h2><p>Topu rakibin sahasına gönder, yapay zekâya karşı sayı kazan. Maçı istediğin zaman yeniden başlat.</p></article>
+      <article class="help-card"><h2>Cihaz desteği</h2><p>Masaüstü ve mobil tarayıcılar; fare, dokunma ve klavye kontrolleri.</p></article>
+      <article class="help-card"><h2>Oyun ayrı açılır</h2><p>Başlamak için yukarıdaki <strong>OYNA</strong> düğmesine bas. Oyun yeni sekmede tam ekran açılır.</p></article>
+    </section>
+    <section data-game-reviews aria-label="Puanlar ve yorumlar"></section>
+    <footer class="detail-footer"><span>Hot Games · Oyun detay sayfası</span><a href="../../#oyunlar">Tüm oyunlar</a></footer>
+  </main>
+  <script src="../../game-detail.js" defer></script>
+  <script type="module" src="../../game-reviews.js"></script>
+  <script src="../../pwa.js" defer></script>
+</body>
+</html>
