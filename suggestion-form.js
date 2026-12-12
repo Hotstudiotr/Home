@@ -39,6 +39,7 @@
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || "Öneri gönderilemedi. Lütfen tekrar deneyin.");
       status.textContent = result.message || "Önerin alındı. Yayına eklenmeden önce incelenecek.";
+      if (result.published) await window.hotGamesLoadApprovedGames?.();
       form.reset();
     } catch (error) {
       status.textContent = error instanceof TypeError
