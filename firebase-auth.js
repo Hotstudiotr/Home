@@ -17,7 +17,7 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
+export const auth = getAuth(app);
 const provider = new GoogleAuthProvider();
 provider.setCustomParameters({ prompt: "select_account" });
 
@@ -49,6 +49,8 @@ function errorMessage(error) {
 }
 
 onAuthStateChanged(auth, user => {
+  window.hotGamesFirebaseUser = user;
+  window.dispatchEvent(new CustomEvent("hotgames:auth-state", { detail: { user } }));
   signInButton.hidden = Boolean(user);
   session.hidden = !user;
   if (!user) {
