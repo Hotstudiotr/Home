@@ -58,7 +58,7 @@ Deno.serve(async request => {
     try { uid = await verifyToken(bearer); }
     catch { return respond(401, { error: "Google oturumunun süresi dolmuş. Yeniden giriş yap." }); }
   }
-  if ((action === "profile" || action === "record-play") && !uid) return respond(401, { error: "Bu işlem için Google hesabıyla giriş yap." });
+  if (["profile", "record-play", "set-creator"].includes(action) && !uid) return respond(401, { error: "Bu işlem için Google hesabıyla giriş yap." });
   try {
     const db = createClient(SUPABASE_URL, serviceKey, { auth: { autoRefreshToken: false, persistSession: false } });
     if (action === "profile") {
@@ -66,8 +66,34 @@ Deno.serve(async request => {
         db.from("game_suggestions").select("id, game_name, game_url, description, status, created_at").eq("firebase_uid", uid!).order("created_at", { ascending: false }).limit(50),
         db.from("game_play_history").select("id, game_slug, game_name, game_url, played_at").eq("firebase_uid", uid!).order("played_at", { ascending: false }).limit(20)
       ]);
-      if (suggestions.error || plays.error) return respond(500, { error: "Profil bilgileri şu anda yüklenemedi." });
-      return respond(200, { suggestions: suggestions.data, plays: plays.data });
+      const roleResult = await db.from("user_roles").select("role").eq("firebase_uid", uid!).maybeSingle();
+      if (suggestions.error || plays.error || roleResult.error) return respond(500, { error: "Profil bilgileri şu anda yüklenemedi." });
+      const role = roleResult.data?.role || null;
+      let verifiedCreators: { firebase_uid: string; created_at: string }[] = [];
+      if (role === "admin") {
+        const creators = await db.from("user_roles").select("firebase_uid, created_at").eq("role", "verified_creator").order("created_at", { ascending: false }).limit(100);
+        if (creators.error) return respond(500, { error: "Yapımcı listesi yüklenemedi." });
+        verifiedCreators = creators.data || [];
+      }
+      return respond(200, { suggestions: suggestions.data, plays: plays.data, role, verifiedCreators });
+    }
+    if (action === "set-creator") {
+      const actor = await db.from("user_roles").select("role").eq("firebase_uid", uid!).maybeSingle();
+      if (actor.error || actor.data?.role !== "admin") return respond(403, { error: "Bu işlem yalnızca yöneticilere açık." });
+      const targetUid = typeof body.targetUid === "string" ? body.targetUid.trim() : "";
+      const verified = body.verified === true;
+      if (!targetUid || targetUid.length > 128) return respond(400, { error: "Firebase UID geçersiz." });
+      const target = await db.from("user_roles").select("role").eq("firebase_uid", targetUid).maybeSingle();
+      if (target.error) return respond(500, { error: "Kullanıcı rolü okunamadı." });
+      if (target.data?.role === "admin") return respond(409, { error: "Yönetici hesabının rolü bu panelden değiştirilemez." });
+      if (verified) {
+        const { error } = await db.from("user_roles").upsert({ firebase_uid: targetUid, role: "verified_creator", granted_by: uid }, { onConflict: "firebase_uid" });
+        if (error) return respond(500, { error: "Yapımcı rozeti verilemedi." });
+      } else {
+        const { error } = await db.from("user_roles").delete().eq("firebase_uid", targetUid).eq("role", "verified_creator");
+        if (error) return respond(500, { error: "Yapımcı rozeti kaldırılamadı." });
+      }
+      return respond(200, { ok: true });
     }
     if (action === "record-play") {
       const slug = typeof body.gameSlug === "string" ? body.gameSlug.trim() : "";
