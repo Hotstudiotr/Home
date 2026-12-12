@@ -127,6 +127,48 @@
       color: var(--text);
     }
 
+    .auth-area { position: relative; margin-left: auto; }
+    .auth-button {
+      display: inline-flex;
+      min-height: 40px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 14px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      color: var(--text);
+      background: var(--surface-light);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 750;
+      cursor: pointer;
+    }
+    .auth-button:hover { border-color: var(--cyan); background: var(--surface); }
+    .auth-button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+    .google-mark { color: #4285f4; font: 900 17px Arial, sans-serif; }
+    .user-session { display: flex; align-items: center; gap: 10px; }
+    .auth-button[hidden], .user-session[hidden], .auth-status[hidden] { display: none; }
+    .user-avatar { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+    .user-avatar[hidden] { display: none; }
+    .user-name { max-width: 150px; overflow: hidden; color: var(--text); font-size: 13px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+    .auth-status {
+      position: absolute;
+      z-index: 7;
+      top: calc(100% + 8px);
+      right: 0;
+      width: max-content;
+      max-width: min(360px, 85vw);
+      margin: 0;
+      padding: 10px 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      background: var(--surface);
+      box-shadow: 0 10px 25px rgba(0,0,0,.28);
+      font-size: 12px;
+    }
+
     .hero {
       position: relative;
       display: grid;
@@ -1157,6 +1199,96 @@
 
     .brand-name { font-family: "Bitcount Grid Double", monospace; font-size: clamp(24px, 3vw, 34px); font-weight: 700; letter-spacing: .025em; line-height: 1; color: #fff; text-shadow: 0 0 24px rgba(255,110,48,.35); }
 
+    .daily-pick {
+      position: relative;
+      display: flex;
+      min-height: 210px;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      overflow: hidden;
+      margin: 0 0 22px;
+      padding: clamp(22px, 4vw, 34px);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 20px;
+      background: linear-gradient(110deg, #102238, #13151c 70%);
+      isolation: isolate;
+    }
+    .daily-pick::before {
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      background-image: var(--pick-image, radial-gradient(circle at 85% 20%, rgba(67,217,232,.55), transparent 40%));
+      background-position: center;
+      background-size: cover;
+      opacity: .42;
+      content: "";
+    }
+    .daily-pick::after {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(7,10,16,.97), rgba(7,10,16,.83) 48%, rgba(7,10,16,.28));
+      content: "";
+    }
+    .daily-copy { max-width: 610px; }
+    .daily-kicker {
+      display: inline-block;
+      margin-bottom: 8px;
+      color: #71e3f1;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: .18em;
+    }
+    .daily-copy h3 {
+      margin: 0;
+      font-size: clamp(27px, 4vw, 42px);
+      font-weight: 900;
+      letter-spacing: -.045em;
+      line-height: 1.05;
+    }
+    .daily-copy p { margin: 10px 0 8px; color: #c3cbd7; font-size: 14px; }
+    .daily-category {
+      display: inline-block;
+      padding: 4px 9px;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 999px;
+      color: #e5edf6;
+      background: rgba(255,255,255,.08);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .daily-actions { display: flex; flex: 0 0 auto; flex-direction: column; gap: 10px; }
+    .daily-play, .daily-reroll {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 17px;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      color: #fff;
+      background: linear-gradient(105deg, #ff5a1f, #ff823f);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 850;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .daily-play:hover, .daily-reroll:hover { filter: brightness(1.1); }
+    .daily-reroll {
+      border-color: rgba(255,255,255,.2);
+      background: rgba(18,22,30,.8);
+    }
+    .daily-play:focus-visible, .daily-reroll:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+
+    @media (max-width: 620px) {
+      .daily-pick { min-height: 240px; align-items: flex-start; flex-direction: column; gap: 14px; }
+      .daily-actions { flex-direction: row; flex-wrap: wrap; }
+      .daily-pick::after { background: linear-gradient(90deg, rgba(7,10,16,.96), rgba(7,10,16,.72)); }
+    }
+
   </style>
 </head>
 
@@ -1167,6 +1299,15 @@
         <span class="brand-name">HOT GAMES</span>
       </a>
       <a class="nav-link" href="#oyunlar">Oyunlar</a>
+      <div class="auth-area">
+        <button class="auth-button" id="google-sign-in" type="button"><span class="google-mark" aria-hidden="true">G</span> Google ile giriş yap</button>
+        <div class="user-session" id="user-session" hidden>
+          <img class="user-avatar" id="user-avatar" alt="" hidden>
+          <span class="user-name" id="user-name"></span>
+          <button class="auth-button auth-sign-out" id="google-sign-out" type="button">Çıkış</button>
+        </div>
+        <p class="auth-status" id="auth-status" role="status" aria-live="polite" hidden></p>
+      </div>
     </nav>
   </header>
 
@@ -1214,6 +1355,19 @@
         <h2 id="games-title">Oyunlar ve projeler</h2>
         <p>Oyunları başlat veya diğer projeleri keşfet.</p>
       </div>
+
+      <section class="daily-pick" aria-label="Günün oyunu seçkisi">
+        <div class="daily-copy">
+          <span class="daily-kicker">BUGÜN NE OYNASAK?</span>
+          <h3 id="daily-title">Günün oyunu yükleniyor…</h3>
+          <p id="daily-description">Hot Games senin için bir oyun seçiyor.</p>
+          <span class="daily-category" id="daily-category"></span>
+        </div>
+        <div class="daily-actions">
+          <a class="daily-play" id="daily-play" href="#oyunlar">Oyunu aç <span aria-hidden="true">↗</span></a>
+          <button class="daily-reroll" id="daily-reroll" type="button">⟳ Başka oyun bul</button>
+        </div>
+      </section>
 
       <div class="game-tools" aria-label="Oyunları ara ve filtrele">
         <label class="search-box">
@@ -1533,6 +1687,41 @@
         empty.hidden = visible > 0;
       }
 
+      const dailyTitle = document.getElementById("daily-title");
+      const dailyDescription = document.getElementById("daily-description");
+      const dailyCategory = document.getElementById("daily-category");
+      const dailyPlay = document.getElementById("daily-play");
+      const dailyReroll = document.getElementById("daily-reroll");
+      const playableGames = tiles.filter(tile => !tile.dataset.categories.includes("project"));
+      let currentDailyIndex = -1;
+
+      function showDailyGame(index) {
+        currentDailyIndex = index;
+        const tile = playableGames[index];
+        const game = tile.querySelector(".game-card");
+        dailyTitle.textContent = titleOf(tile);
+        dailyDescription.textContent = tile.querySelector(".game-info p").textContent.trim();
+        dailyCategory.textContent = tile.querySelector(".game-tag").textContent.trim();
+        dailyPlay.href = game.href;
+        dailyPlay.setAttribute("aria-label", `${titleOf(tile)} oyununu aç`);
+        if (game.target) dailyPlay.target = game.target;
+        else dailyPlay.removeAttribute("target");
+        if (game.rel) dailyPlay.rel = game.rel;
+        else dailyPlay.removeAttribute("rel");
+        const art = getComputedStyle(game).getPropertyValue("--card-image").trim();
+        document.querySelector(".daily-pick").style.setProperty("--pick-image", art || "radial-gradient(circle at 85% 20%, rgba(67,217,232,.55), transparent 40%)");
+      }
+
+      const dateSeed = new Date().toISOString().slice(0, 10).replaceAll("-", "");
+      const initialDailyIndex = Number(dateSeed) % playableGames.length;
+      showDailyGame(initialDailyIndex);
+      dailyReroll.addEventListener("click", () => {
+        if (playableGames.length < 2) return;
+        let nextIndex = Math.floor(Math.random() * playableGames.length);
+        while (nextIndex === currentDailyIndex) nextIndex = Math.floor(Math.random() * playableGames.length);
+        showDailyGame(nextIndex);
+      });
+
       for (const tile of tiles) {
         const title = titleOf(tile);
         const button = tile.querySelector(".favorite-button");
@@ -1612,6 +1801,7 @@
     })();
   </script>
   <script src="suggestion-form.js?v=20261211-custom-validation-v5" defer></script>
+  <script type="module" src="firebase-auth.js?v=1"></script>
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
 </body>
 </html>
