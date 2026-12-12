@@ -1,8 +1,7 @@
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
 const PROJECT_ID = "hotstudio-4810f";
 const SUPABASE_URL = "https://vnsqwlrgnzrxqkqixqgz.supabase.co";
 const JWKS_URL = "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com";
-const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info", "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Max-Age": "86400" };
+const CORS = { "Access-Control-Allow-Origin": "https://hamudenes9-debug.github.io", "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info", "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Max-Age": "86400", "Vary": "Origin" };
 const respond = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: { ...CORS, "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
 let jwks: JsonWebKey[] = [];
 let jwksAt = 0;
@@ -35,13 +34,33 @@ function getBearer(request: Request): string | null {
   const parts = (request.headers.get("authorization") || "").trim().split(" ");
   return parts[0]?.toLowerCase() === "bearer" ? parts.slice(1).join(" ") || null : null;
 }
+function dbHeaders(serviceKey: string, extra: Record<string, string> = {}) {
+  return { apikey: serviceKey, Authorization: `Bearer ${serviceKey}`, "Content-Type": "application/json", ...extra };
+}
+async function selectRows(serviceKey: string, table: string, params: URLSearchParams) {
+  try {
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/${table}?${params}`, { headers: dbHeaders(serviceKey) });
+    const data = await response.json();
+    return { data: response.ok ? data : null, error: response.ok ? null : data };
+  } catch (error) { return { data: null, error }; }
+}
+async function DenoRest(serviceKey: string, table: string, method: string, params: URLSearchParams, body?: unknown, prefer?: string) {
+  try {
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/${table}?${params}`, {
+      method, headers: dbHeaders(serviceKey, prefer ? { Prefer: prefer } : {}),
+      ...(body === undefined ? {} : { body: JSON.stringify(body) })
+    });
+    const text = await response.text();
+    return { ok: response.ok, data: text ? JSON.parse(text) : null };
+  } catch (error) { return { ok: false, data: error }; }
+}
 async function hashIp(ip: string, secret: string): Promise<string> {
   const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   const result = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(ip));
   return Array.from(new Uint8Array(result), byte => byte.toString(16).padStart(2, "0")).join("");
 }
 Deno.serve(async request => {
-  if (request.method === "OPTIONS") return new Response("ok", { headers: CORS });
+  if (request.method === "OPTIONS") return new Response("ok", { status: 200, headers: CORS });
   if (request.method !== "POST") return respond(405, { error: "Yalnızca POST kabul edilir." });
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   if (!serviceKey) return respond(503, { error: "Profil servisi geçici olarak kullanılamıyor." });
@@ -60,18 +79,18 @@ Deno.serve(async request => {
   }
   if (["profile", "record-play", "set-creator"].includes(action) && !uid) return respond(401, { error: "Bu işlem için Google hesabıyla giriş yap." });
   try {
-    const db = createClient(SUPABASE_URL, serviceKey, { auth: { autoRefreshToken: false, persistSession: false } });
     if (action === "profile") {
-      const [suggestions, plays] = await Promise.all([
-        db.from("game_suggestions").select("id, game_name, game_url, description, status, created_at").eq("firebase_uid", uid!).order("created_at", { ascending: false }).limit(50),
-        db.from("game_play_history").select("id, game_slug, game_name, game_url, played_at").eq("firebase_uid", uid!).order("played_at", { ascending: false }).limit(20)
-      ]);
-      const roleResult = await db.from("user_roles").select("role").eq("firebase_uid", uid!).maybeSingle();
-      if (suggestions.error || plays.error || roleResult.error) return respond(500, { error: "Profil bilgileri şu anda yüklenemedi." });
-      const role = roleResult.data?.role || null;
-      let verifiedCreators: { firebase_uid: string; created_at: string }[] = [];
+      const uidFilter = `eq.${uid}`;
+      const suggestionsParams = new URLSearchParams({ select: "id,game_name,game_url,description,status,created_at", firebase_uid: uidFilter, order: "created_at.desc", limit: "50" });
+      const playsParams = new URLSearchParams({ select: "id,game_slug,game_name,game_url,played_at", firebase_uid: uidFilter, order: "played_at.desc", limit: "20" });
+      const roleParams = new URLSearchParams({ select: "role", firebase_uid: uidFilter, limit: "1" });
+      const [suggestions, plays, roles] = await Promise.all([selectRows(serviceKey, "game_suggestions", suggestionsParams), selectRows(serviceKey, "game_play_history", playsParams), selectRows(serviceKey, "user_roles", roleParams)]);
+      if (suggestions.error || plays.error || roles.error) return respond(500, { error: "Profil bilgileri şu anda yüklenemedi." });
+      const role = roles.data?.[0]?.role || null;
+      let verifiedCreators: unknown[] = [];
       if (role === "admin") {
-        const creators = await db.from("user_roles").select("firebase_uid, created_at").eq("role", "verified_creator").order("created_at", { ascending: false }).limit(100);
+        const params = new URLSearchParams({ select: "firebase_uid,created_at", role: "eq.verified_creator", order: "created_at.desc", limit: "100" });
+        const creators = await selectRows(serviceKey, "user_roles", params);
         if (creators.error) return respond(500, { error: "Yapımcı listesi yüklenemedi." });
         verifiedCreators = creators.data || [];
       }
@@ -80,40 +99,30 @@ Deno.serve(async request => {
     if (action === "public-profile") {
       const targetUid = typeof body.targetUid === "string" ? body.targetUid.trim() : "";
       if (!targetUid || targetUid.length > 128) return respond(400, { error: "Profil UID’si geçersiz." });
-      const [targetRole, publicGames] = await Promise.all([
-        db.from("user_roles").select("role").eq("firebase_uid", targetUid).maybeSingle(),
-        db.from("game_suggestions").select("id, game_name, game_url, description, created_at")
-          .eq("firebase_uid", targetUid).eq("status", "approved").order("created_at", { ascending: false }).limit(50)
-      ]);
-      if (targetRole.error || publicGames.error) return respond(500, { error: "Profil bilgileri yüklenemedi." });
-      return respond(200, { uid: targetUid, verified: ["admin", "verified_creator"].includes(targetRole.data?.role), games: publicGames.data });
-    }
-    if (action === "public-profile") {
-      const targetUid = typeof body.targetUid === "string" ? body.targetUid.trim() : "";
-      if (!targetUid || targetUid.length > 128) return respond(400, { error: "Profil UID’si geçersiz." });
-      const [targetRole, publicGames] = await Promise.all([
-        db.from("user_roles").select("role").eq("firebase_uid", targetUid).maybeSingle(),
-        db.from("game_suggestions").select("id, game_name, game_url, description, created_at")
-          .eq("firebase_uid", targetUid).eq("status", "approved").order("created_at", { ascending: false }).limit(50)
-      ]);
-      if (targetRole.error || publicGames.error) return respond(500, { error: "Profil bilgileri yüklenemedi." });
-      return respond(200, { uid: targetUid, verified: ["admin", "verified_creator"].includes(targetRole.data?.role), games: publicGames.data });
+      const roleParams = new URLSearchParams({ select: "role", firebase_uid: `eq.${targetUid}`, limit: "1" });
+      const gamesParams = new URLSearchParams({ select: "id,game_name,game_url,description,created_at", firebase_uid: `eq.${targetUid}`, status: "eq.approved", order: "created_at.desc", limit: "50" });
+      const [roles, games] = await Promise.all([selectRows(serviceKey, "user_roles", roleParams), selectRows(serviceKey, "game_suggestions", gamesParams)]);
+      if (roles.error || games.error) return respond(500, { error: "Profil bilgileri yüklenemedi." });
+      return respond(200, { uid: targetUid, verified: ["admin", "verified_creator"].includes(roles.data?.[0]?.role), games: games.data });
     }
     if (action === "set-creator") {
-      const actor = await db.from("user_roles").select("role").eq("firebase_uid", uid!).maybeSingle();
-      if (actor.error || actor.data?.role !== "admin") return respond(403, { error: "Bu işlem yalnızca yöneticilere açık." });
+      const actorParams = new URLSearchParams({ select: "role", firebase_uid: `eq.${uid}`, limit: "1" });
+      const actor = await selectRows(serviceKey, "user_roles", actorParams);
+      if (actor.error || actor.data?.[0]?.role !== "admin") return respond(403, { error: "Bu işlem yalnızca yöneticilere açık." });
       const targetUid = typeof body.targetUid === "string" ? body.targetUid.trim() : "";
-      const verified = body.verified === true;
       if (!targetUid || targetUid.length > 128) return respond(400, { error: "Firebase UID geçersiz." });
-      const target = await db.from("user_roles").select("role").eq("firebase_uid", targetUid).maybeSingle();
+      const targetParams = new URLSearchParams({ select: "role", firebase_uid: `eq.${targetUid}`, limit: "1" });
+      const target = await selectRows(serviceKey, "user_roles", targetParams);
       if (target.error) return respond(500, { error: "Kullanıcı rolü okunamadı." });
-      if (target.data?.role === "admin") return respond(409, { error: "Yönetici hesabının rolü bu panelden değiştirilemez." });
-      if (verified) {
-        const { error } = await db.from("user_roles").upsert({ firebase_uid: targetUid, role: "verified_creator", granted_by: uid }, { onConflict: "firebase_uid" });
-        if (error) return respond(500, { error: "Yapımcı rozeti verilemedi." });
+      if (target.data?.[0]?.role === "admin") return respond(409, { error: "Yönetici hesabının rolü bu panelden değiştirilemez." });
+      const params = new URLSearchParams({ on_conflict: "firebase_uid" });
+      if (body.verified === true) {
+        const result = await DenoRest(serviceKey, "user_roles", "POST", params, { firebase_uid: targetUid, role: "verified_creator", granted_by: uid }, "resolution=merge-duplicates,return=minimal");
+        if (!result.ok) return respond(500, { error: "Yapımcı rozeti verilemedi." });
       } else {
-        const { error } = await db.from("user_roles").delete().eq("firebase_uid", targetUid).eq("role", "verified_creator");
-        if (error) return respond(500, { error: "Yapımcı rozeti kaldırılamadı." });
+        const deleteParams = new URLSearchParams({ firebase_uid: `eq.${targetUid}`, role: "eq.verified_creator" });
+        const result = await DenoRest(serviceKey, "user_roles", "DELETE", deleteParams, undefined, "return=minimal");
+        if (!result.ok) return respond(500, { error: "Yapımcı rozeti kaldırılamadı." });
       }
       return respond(200, { ok: true });
     }
@@ -125,8 +134,9 @@ Deno.serve(async request => {
       try { parsed = new URL(gameUrl); if (parsed.protocol !== "https:" || parsed.username || parsed.password) throw new Error(); }
       catch { return respond(400, { error: "Oyun adresi geçersiz." }); }
       if (!/^[a-z0-9][a-z0-9-]{0,79}$/.test(slug) || !name || name.length > 100) return respond(400, { error: "Oyun bilgileri geçersiz." });
-      const { error } = await db.from("game_play_history").upsert({ firebase_uid: uid, game_slug: slug, game_name: name, game_url: parsed.href, played_at: new Date().toISOString() }, { onConflict: "firebase_uid,game_slug" });
-      if (error) return respond(500, { error: "Oyun geçmişi kaydedilemedi." });
+      const params = new URLSearchParams({ on_conflict: "firebase_uid,game_slug" });
+      const result = await DenoRest(serviceKey, "game_play_history", "POST", params, { firebase_uid: uid, game_slug: slug, game_name: name, game_url: parsed.href, played_at: new Date().toISOString() }, "resolution=merge-duplicates,return=minimal");
+      if (!result.ok) return respond(500, { error: "Oyun geçmişi kaydedilemedi." });
       return respond(200, { ok: true });
     }
     if (action !== "suggestion") return respond(400, { error: "İşlem tanınmadı." });
@@ -140,12 +150,12 @@ Deno.serve(async request => {
     let parsed: URL;
     try { parsed = new URL(gameUrl); if (parsed.protocol !== "https:" || parsed.username || parsed.password || gameUrl.length > 2048) throw new Error(); }
     catch { return respond(400, { error: "Oyun bağlantısı geçerli bir HTTPS adresi olmalı." }); }
-    const { data, error } = await db.rpc("submit_game_suggestion", {
-      p_firebase_uid: uid, p_client_hash: await hashIp(ip.trim(), serviceKey), p_game_name: name,
-      p_game_url: parsed.href, p_description: description, p_honeypot: honeypot, p_started_at: startedAt
-    });
-    if (error) return respond(400, { error: "Form bilgilerini kontrol edip tekrar deneyin." });
-    if (data !== true) return respond(429, { error: "Günlük öneri sınırına ulaşıldı." });
+    let rpcResponse: Response;
+    try {
+      rpcResponse = await fetch(`${SUPABASE_URL}/rest/v1/rpc/submit_game_suggestion`, { method: "POST", headers: dbHeaders(serviceKey), body: JSON.stringify({ p_firebase_uid: uid, p_client_hash: await hashIp(ip.trim(), serviceKey), p_game_name: name, p_game_url: parsed.href, p_description: description, p_honeypot: honeypot, p_started_at: startedAt }) });
+    } catch { return respond(500, { error: "Öneri servisine bağlanılamadı." }); }
+    if (!rpcResponse.ok) return respond(400, { error: "Form bilgilerini kontrol edip tekrar deneyin." });
+    if (await rpcResponse.json() !== true) return respond(429, { error: "Günlük öneri sınırına ulaşıldı." });
     return respond(200, { message: "Önerin alındı. Yayına eklenmeden önce incelenecek." });
   } catch { return respond(500, { error: "İşlem tamamlanamadı. Lütfen tekrar deneyin." }); }
 });
